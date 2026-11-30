@@ -80,8 +80,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LilypadMotion
   shouldMove: 0
+  overrideInitialPosition: 1
   lilyPadTransform: {fileID: 5483524284834668696}
-  lilyPadVisual: {fileID: 5483524284834668696}
+  lilyPadVisual: {fileID: 1747480845513561026}
   leftPoint: {fileID: 0}
   rightPoint: {fileID: 0}
   movementDuration: 5

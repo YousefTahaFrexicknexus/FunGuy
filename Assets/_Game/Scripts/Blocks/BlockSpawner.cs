@@ -15,49 +15,50 @@ public class BlockSpawner : MonoBehaviour
 
     [Header("Block List (Sequential)")]
     [Tooltip("Ordered list of blocks to spawn. Spawner walks through this list in order.")]
-    [SerializeField] private List<BlockData> blockSequence = new();
+    [SerializeField] Transform blocksParent;
+    [SerializeField] List<BlockData> blockSequence = new();
 
     [Header("Player Reference")]
     [Tooltip("The player Transform used to determine when to spawn the next block.")]
-    [SerializeField] private Transform player;
+    [SerializeField] Transform player;
 
     [Header("Spawn Settings")]
     [Tooltip("Spawn the next block when the player is within this many units of the END of the last spawned block.")]
-    [SerializeField] private float spawnAheadDistance = 60f;
+    [SerializeField] float spawnAheadDistance = 60f;
 
     [Tooltip("World Z position where the very first block will be placed.")]
-    [SerializeField] private float initialSpawnZ = 0f;
+    [SerializeField] float initialSpawnZ = 0f;
 
     [Tooltip("Shared world-Z endpoint, in world units. Match Maximum Distance on the Grid Course Generation Profile so both stop at the same boundary, regardless of starting offsets. 0 means unlimited. The final block is kept whole.")]
-    [SerializeField, Min(0f)] private float maximumDistance = 0f;
+    [SerializeField, Min(0f)] float maximumDistance = 0f;
 
     [Tooltip("How many blocks to pre-spawn at startup before the player starts moving.")]
-    [SerializeField] private int preSpawnCount = 3;
+    [SerializeField] int preSpawnCount = 3;
 
     [Header("Despawn Settings")]
     [Tooltip("Destroy a block when the player is this many units PAST its end (i.e. behind the player).")]
-    [SerializeField] private float despawnBehindDistance = 20f;
+    [SerializeField] float despawnBehindDistance = 20f;
 
     [Tooltip("Whether to loop back to the first block after the last one is spawned.")]
-    [SerializeField] private bool loopSequence = true;
+    [SerializeField] bool loopSequence = true;
 
     // -------------------------------------------------------------------------
-    // Private state
+    // state
     // -------------------------------------------------------------------------
 
     /// <summary>The Z world position where the NEXT block should be placed.</summary>
-    private float _nextSpawnZ;
+    float _nextSpawnZ;
 
     /// <summary>Index into blockSequence for the next block to spawn.</summary>
-    private int _sequenceIndex = 0;
+    int _sequenceIndex = 0;
 
     /// <summary>Tracks every live block so we can despawn old ones.</summary>
-    private readonly List<SpawnedBlock> _activeBlocks = new();
+    readonly List<SpawnedBlock> _activeBlocks = new();
 
     /// <summary>True once we've exhausted the sequence and looping is disabled.</summary>
-    private bool _sequenceFinished = false;
-    private bool _initialized;
-    private bool _runFlowManaged;
+    bool _sequenceFinished = false;
+    bool _initialized;
+    bool _runFlowManaged;
 
     public bool IsRunFlowManaged => _runFlowManaged;
 
@@ -68,7 +69,7 @@ public class BlockSpawner : MonoBehaviour
     // -------------------------------------------------------------------------
     // Internal record: a spawned block instance + its Z boundaries
     // -------------------------------------------------------------------------
-    private class SpawnedBlock
+    class SpawnedBlock
     {
         public GameObject Instance;
         public float ZStart;
@@ -86,7 +87,7 @@ public class BlockSpawner : MonoBehaviour
     // Unity lifecycle
     // -------------------------------------------------------------------------
 
-    private void Awake()
+    void Awake()
     {
         if (player == null)
             Debug.LogWarning("[BlockSpawner] No player Transform assigned. Spawner will not work.");
@@ -95,12 +96,12 @@ public class BlockSpawner : MonoBehaviour
             Debug.LogWarning("[BlockSpawner] Block sequence is empty. Nothing will spawn.");
     }
 
-    private void Start()
+    void Start()
     {
         if (!_runFlowManaged && !_initialized) ResetSpawner();
     }
 
-    private void Update()
+    void Update()
     {
         if (!_runFlowManaged) UpdateStreaming();
     }
@@ -135,7 +136,7 @@ public class BlockSpawner : MonoBehaviour
     /// Spawns the next block if the player is close enough to the end of the
     /// last spawned block.
     /// </summary>
-    private void CheckAndSpawn()
+    void CheckAndSpawn()
     {
         // Keep spawning until we're far enough ahead of the player.
         // This handles cases where spawnAheadDistance is large or the player
@@ -147,7 +148,7 @@ public class BlockSpawner : MonoBehaviour
     /// Attempts to spawn the next block in the sequence.
     /// Returns false if there are no more blocks and looping is disabled.
     /// </summary>
-    private bool TrySpawnNext()
+    bool TrySpawnNext()
     {
         if (blockSequence == null || blockSequence.Count == 0 || _sequenceFinished)
             return false;
@@ -179,7 +180,7 @@ public class BlockSpawner : MonoBehaviour
             }
 
             Vector3 spawnPosition = new Vector3(0f, 0f, _nextSpawnZ);
-            GameObject instance = Instantiate(data.prefab, spawnPosition, Quaternion.identity, transform);
+            GameObject instance = Instantiate(data.prefab, spawnPosition, Quaternion.identity, blocksParent);
             instance.name = $"{data.prefab.name}_Z{_nextSpawnZ:F0}";
             float blockEnd = _nextSpawnZ + data.zLength;
             _activeBlocks.Add(new SpawnedBlock(instance, _nextSpawnZ, blockEnd));
@@ -198,7 +199,7 @@ public class BlockSpawner : MonoBehaviour
     /// <summary>
     /// Destroys blocks that are far enough behind the player to no longer be needed.
     /// </summary>
-    private void CheckAndDespawn()
+    void CheckAndDespawn()
     {
         for (int i = _activeBlocks.Count - 1; i >= 0; i--)
         {
@@ -265,7 +266,7 @@ public class BlockSpawner : MonoBehaviour
     // -------------------------------------------------------------------------
 
 #if UNITY_EDITOR
-    private void OnDrawGizmosSelected()
+    void OnDrawGizmosSelected()
     {
         // Draw each active block's Z range as a wire cube.
         Gizmos.color = new Color(0f, 1f, 0.5f, 0.4f);

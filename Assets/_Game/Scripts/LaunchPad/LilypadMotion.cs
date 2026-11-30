@@ -8,6 +8,8 @@ public class LilypadMotion : MonoBehaviour
 {
     [Header("Movement")]
     [SerializeField] bool shouldMove = true;
+    [SerializeField] bool overrideInitialPosition = true;
+    [SerializeField] bool overrideInitialRotation = true;
     [SerializeField] Transform lilyPadTransform;
     [SerializeField] Transform lilyPadVisual;
     [SerializeField] Transform leftPoint;
@@ -73,10 +75,16 @@ public class LilypadMotion : MonoBehaviour
 
     void Reset()
     {
-        lilyPadTransform.position = originalPosition;
-        lilyPadTransform.rotation = Quaternion.Euler(0, Random.Range(0, 360), 0);
+        if(overrideInitialPosition)
+        {
+            lilyPadTransform.position = originalPosition;
+            lilyPadVisual.localPosition = Vector3.zero;
+        }
         
-        lilyPadVisual.localPosition = Vector3.zero;
+        if(overrideInitialRotation)
+        {
+            lilyPadTransform.rotation = Quaternion.Euler(0, Random.Range(0, 360), 0);
+        }
     }
 
     void StartMovement()
