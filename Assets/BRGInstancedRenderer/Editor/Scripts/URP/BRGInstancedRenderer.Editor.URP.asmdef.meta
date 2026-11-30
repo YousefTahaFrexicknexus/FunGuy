@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 00e425bb7b8174c4199d56ca4cc6e168
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/Scripts/URP/BRGInstancedRenderer.Editor.URP.asmdef
+  uploadId: 1039128

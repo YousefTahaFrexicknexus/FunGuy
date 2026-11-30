@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: c9e2e21171f24923a86ae94ef8830f6b
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/CodeGen/URPRetestILPostProcessor.Compatibility.cs
+  uploadId: 1039128

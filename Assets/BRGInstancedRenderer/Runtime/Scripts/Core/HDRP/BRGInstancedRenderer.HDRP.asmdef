@@ -1,0 +1,28 @@
+{
+    "name": "BRGInstancedRenderer.HDRP",
+    "rootNamespace": "",
+    "references": [
+        "GUID:a0db7f6d07f36654a81d232d067b516e",
+        "GUID:457756d89b35d2941b3e7b37b4ece6f1",
+        "GUID:df380645f10b7bc4b97d4f5eb6303d95",
+        "GUID:4fd6538c1c56b409fb53fdf0183170ec"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "HDRP_INSTALLED",
+        "!UNITY_SERVER"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.render-pipelines.high-definition",
+            "expression": "17.0.0",
+            "define": "HDRP_INSTALLED"
+        }
+    ],
+    "noEngineReferences": false
+}

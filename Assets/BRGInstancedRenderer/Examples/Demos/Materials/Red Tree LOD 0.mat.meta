@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: efae50b55f07e4446a03d91b9010a59a
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Materials/Red Tree LOD 0.mat
+  uploadId: 1039128

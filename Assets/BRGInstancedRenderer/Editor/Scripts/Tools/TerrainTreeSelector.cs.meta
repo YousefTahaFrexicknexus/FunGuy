@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: ccfc1ce1cdd391b4b81b99ae51c97c71
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/Scripts/Tools/TerrainTreeSelector.cs
+  uploadId: 1039128

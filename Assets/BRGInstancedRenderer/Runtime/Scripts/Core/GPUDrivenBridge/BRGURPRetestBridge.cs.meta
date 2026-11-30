@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: daa32f60e37146ea873a2d8e83a7c5ad
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Core/GPUDrivenBridge/BRGURPRetestBridge.cs
+  uploadId: 1039128

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 8df4d1af2284c6e4d8a8f805424f1443
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Terrain Demo.unity
+  uploadId: 1039128

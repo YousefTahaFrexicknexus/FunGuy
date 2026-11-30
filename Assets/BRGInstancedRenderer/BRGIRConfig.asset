@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a4140e67c2114f46bf820863d186798, type: 3}
+  m_Name: BRGIRConfig
+  m_EditorClassIdentifier: BRGInstancedRenderer::BRGInstancedRenderer.BRGInstancedRendererConfig
+  cullingShader: {fileID: 7200000, guid: 57f803e4ef9834445afbf461a3545b82, type: 3}
+  uploadShader: {fileID: 7200000, guid: 58d38b16f8051dc47a73552025846008, type: 3}
+  occlusionShader: {fileID: 7200000, guid: de0e0c5a9472490f828d2faaaea1a4cc, type: 3}
+  useBakedOcclusionCulling: 1
+  allowFallbackRuntimeBoundsFitting: 1
+  useGPUOcclusionCulling: 1
+  hzbTightness: 1
+  useTightMipBias: 1
+  hzbTightnessMigrated: 0
+  shadowCasterOcclusion: 1
+  hzbShadowSegments: 8
+  useHZBRetestPass: 0
+  hzbPixelExpansion: 2
+  defaultSmallMeshSize: 0.3
+  defaultSmallMeshFadeMode: 0
+  defaultSmallMeshFadeWidth: 0.5
+  maxPoolRefsPerChunk: 128
+  initialChunkCount: 256
+  initialPoolCapacity: 4096
+  enableAutoCompaction: 0
+  prototypeIdleGracePeriod: 30
+  combineMultiMeshLODs: 1
+  enablePerInstanceColor: 0
+  enableSpeedTreeWind: 1
+  negativeScaleMode: 0
+  hdrpForwardDepthFix: 0
+  supportLegacyLightProbes: 0
+  terrainMaxUploadsPerFrame: 16
+  terrainMaxUnloadsPerFrame: 16
+  terrainMaxConcurrentJobs: 32
+  terrainCompleteJobsSameFrame: 0
+  allowAsyncDetailLoading: 1
+  terrainSkipThrottleOnStart: 0
+  terrainDetailUnloadHysteresis: 10
+  terrainDetailObjectMotionVectors: 0
+  cullDetailsAtDetailDistance: 1
+  preserveDetailPrototypeLayers: 0
+  allowTextureGrass: 0
+  _textureGrassShader: {fileID: 0}
+  enableTerrainTreeSelection: 1
+  autoBakePreExtractedTerrainDataOnBuild: 1
+  enableCrossfade: 1
+  maxShadowCrossfadeCascade: 4
+  animatedCrossfadeMode: 0
+  defaultAnimatedCrossfadeDuration: 0.3
+  skipIntermediateLODs: 1
+  enableDebugLogging: 0
+  debugDisableCPUChunkCulling: 0
+  debugDisableCulling: 0
+  debugDisableRendering: 0
+  debugDisableDrawFiltering: 0
+  showChunkBounds: 0
+  recordAllocations: 0
+  gatheredMaxChunks: 0
+  gatheredPoolCapacity: 0
+  gatheredMaxInstances: 0

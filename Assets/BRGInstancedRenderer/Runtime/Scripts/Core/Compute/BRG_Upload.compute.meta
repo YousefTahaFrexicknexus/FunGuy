@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 58d38b16f8051dc47a73552025846008
+ComputeShaderImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Core/Compute/BRG_Upload.compute
+  uploadId: 1039128

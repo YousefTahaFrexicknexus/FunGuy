@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 02f95478cfe67b24f99b9c5e125a1bd7
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Prefabs/Green Tree.prefab
+  uploadId: 1039128

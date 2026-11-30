@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 087568e297e92644baa4a5d8b732c963
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/Shaders/DrawBoundsDebug.hlsl
+  uploadId: 1039128

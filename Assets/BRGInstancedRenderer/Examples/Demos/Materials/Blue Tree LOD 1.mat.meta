@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 06363248f802cdf4ab20095282c54d8b
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Materials/Blue Tree LOD 1.mat
+  uploadId: 1039128

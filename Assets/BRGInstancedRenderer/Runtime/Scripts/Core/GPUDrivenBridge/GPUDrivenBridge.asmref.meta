@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: c2b4e099b14eb0d47a29f35e18df5f8d
+AssemblyDefinitionReferenceImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Core/GPUDrivenBridge/GPUDrivenBridge.asmref
+  uploadId: 1039128

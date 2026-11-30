@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: bf0ed7ab7a5a6224e889912754c6a016
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/GameObjects Demo.unity
+  uploadId: 1039128

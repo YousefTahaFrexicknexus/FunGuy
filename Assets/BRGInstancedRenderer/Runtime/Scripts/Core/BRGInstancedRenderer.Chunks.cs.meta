@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: c70d3862ca972be4c9f4cf9938a5b82c
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Core/BRGInstancedRenderer.Chunks.cs
+  uploadId: 1039128

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: cb30febffc04d7b4a8c8ade5d2f4edc5
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Registerers/Terrain/TerrainDataCacheJobs.cs
+  uploadId: 1039128

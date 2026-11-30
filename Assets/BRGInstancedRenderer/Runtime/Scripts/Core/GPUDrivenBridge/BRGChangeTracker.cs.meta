@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 45000edffef820c4daab78ccccc02ebf
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Core/GPUDrivenBridge/BRGChangeTracker.cs
+  uploadId: 1039128

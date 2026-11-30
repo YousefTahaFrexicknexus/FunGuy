@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 1b2e6553b2a303b4a9e686d8323c596b
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Registerers/Terrain/DetailExtractionJob.cs
+  uploadId: 1039128

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: aebce6b3c758d1046b5ccd7e3c3fd632
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Scripts/ToggleBRGRegisterers.cs
+  uploadId: 1039128

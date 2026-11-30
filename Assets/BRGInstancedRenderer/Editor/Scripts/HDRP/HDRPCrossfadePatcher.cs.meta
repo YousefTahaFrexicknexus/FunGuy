@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: af50e811e4c9455439bc9ec70aa2197a
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/Scripts/HDRP/HDRPCrossfadePatcher.cs
+  uploadId: 1039128

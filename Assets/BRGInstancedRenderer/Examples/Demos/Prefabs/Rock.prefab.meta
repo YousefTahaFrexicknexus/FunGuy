@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: dc3a7908d0340304b810713e4373f12f
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Prefabs/Rock.prefab
+  uploadId: 1039128

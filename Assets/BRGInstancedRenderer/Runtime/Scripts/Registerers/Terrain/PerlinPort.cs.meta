@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: e17456b8e4b3458ebd9c09ae21d1b7a1
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Registerers/Terrain/PerlinPort.cs
+  uploadId: 1039128

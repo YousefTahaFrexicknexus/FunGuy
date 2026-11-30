@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 8e7333093d2789c4eaa4c776ff0d9c19
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Core/BRGLightProbes.cs
+  uploadId: 1039128

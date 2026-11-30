@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 93979c3fddc59c749afa26f9941bbf13
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Scripts/BRGRegistererExample.cs
+  uploadId: 1039128

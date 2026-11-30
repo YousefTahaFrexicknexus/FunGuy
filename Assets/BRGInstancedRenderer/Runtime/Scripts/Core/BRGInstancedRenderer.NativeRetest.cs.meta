@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 4ea192061d5b433eb8e0eed94e31770b
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Core/BRGInstancedRenderer.NativeRetest.cs
+  uploadId: 1039128

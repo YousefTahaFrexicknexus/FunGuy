@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: de0e0c5a9472490f828d2faaaea1a4cc
+ComputeShaderImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Core/Compute/BRG_HZBGeneration.compute
+  uploadId: 1039128

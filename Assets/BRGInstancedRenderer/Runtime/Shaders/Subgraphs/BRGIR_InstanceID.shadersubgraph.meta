@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 10a4c2ac0ebea124ea5d608e8b6d6d6c
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 60072b568d64c40a485e0fc55012dc9f, type: 3}
+  documentationPath: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Shaders/Subgraphs/BRGIR_InstanceID.shadersubgraph
+  uploadId: 1039128

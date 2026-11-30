@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 7ba76c94024d98348b1ce4692c0a30a1
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Registerers/Terrain/TerrainBRGRegisterer.Trees.cs
+  uploadId: 1039128

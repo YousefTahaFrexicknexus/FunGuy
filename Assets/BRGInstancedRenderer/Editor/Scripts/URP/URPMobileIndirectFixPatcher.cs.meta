@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 24660facd23238546915f1b4e7ef15c7
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/Scripts/URP/URPMobileIndirectFixPatcher.cs
+  uploadId: 1039128

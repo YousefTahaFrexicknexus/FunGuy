@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 05168df1d21b475993465f58797e5ffd
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/Scripts/BRGComputeStateGuard.cs
+  uploadId: 1039128

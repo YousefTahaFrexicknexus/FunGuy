@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 719b326b1de02ce40b8e8c9a43b73ebe
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Prefabs/White Tree.prefab
+  uploadId: 1039128

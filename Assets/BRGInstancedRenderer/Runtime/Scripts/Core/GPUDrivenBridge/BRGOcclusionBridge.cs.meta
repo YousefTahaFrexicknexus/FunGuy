@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: d3dce853b4b372c489f17b869073beba
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Core/GPUDrivenBridge/BRGOcclusionBridge.cs
+  uploadId: 1039128

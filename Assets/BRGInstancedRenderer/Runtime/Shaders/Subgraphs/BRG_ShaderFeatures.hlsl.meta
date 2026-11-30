@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: bbd06548d68115040b9a4302d2c80a7d
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Shaders/Subgraphs/BRG_ShaderFeatures.hlsl
+  uploadId: 1039128

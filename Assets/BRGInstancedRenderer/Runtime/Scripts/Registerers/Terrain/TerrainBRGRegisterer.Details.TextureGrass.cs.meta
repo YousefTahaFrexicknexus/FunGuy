@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: a3ee068e61afcb34bb5e1281c8f19796
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Registerers/Terrain/TerrainBRGRegisterer.Details.TextureGrass.cs
+  uploadId: 1039128

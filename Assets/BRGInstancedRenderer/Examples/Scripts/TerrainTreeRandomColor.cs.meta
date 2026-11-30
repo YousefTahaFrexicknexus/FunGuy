@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 5b230186fb038014aafec228b859383b
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Scripts/TerrainTreeRandomColor.cs
+  uploadId: 1039128

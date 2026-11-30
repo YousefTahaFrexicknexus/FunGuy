@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: b7700a5d42c4a08438c7caa80f1c6d39
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Core/BRGRenderGraphPasses.cs
+  uploadId: 1039128

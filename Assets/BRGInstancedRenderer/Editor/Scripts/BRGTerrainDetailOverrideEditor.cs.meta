@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: a5927bb4cb06a014aa06dee46d190e83
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/Scripts/BRGTerrainDetailOverrideEditor.cs
+  uploadId: 1039128

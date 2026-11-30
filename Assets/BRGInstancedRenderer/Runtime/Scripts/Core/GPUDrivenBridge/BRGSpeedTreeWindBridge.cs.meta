@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 7a298df204680e04fbc05ec033749f87
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Core/GPUDrivenBridge/BRGSpeedTreeWindBridge.cs
+  uploadId: 1039128

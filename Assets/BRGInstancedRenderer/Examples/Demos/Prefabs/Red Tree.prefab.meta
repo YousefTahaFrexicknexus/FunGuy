@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 139b86e21d1f4c3478ffde2f5e666897
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Prefabs/Red Tree.prefab
+  uploadId: 1039128

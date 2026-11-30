@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 16e1a609b7de8b6419c7ec9d7326007f
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/Scripts/BRGGameObjectGroupEditor.cs
+  uploadId: 1039128

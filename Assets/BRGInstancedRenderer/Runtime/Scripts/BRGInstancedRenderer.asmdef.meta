@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: a0db7f6d07f36654a81d232d067b516e
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/BRGInstancedRenderer.asmdef
+  uploadId: 1039128

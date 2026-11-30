@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 4f9d25a6fb1600e44a5f50399a2e4e36
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Prefabs/Wave Instance.prefab
+  uploadId: 1039128

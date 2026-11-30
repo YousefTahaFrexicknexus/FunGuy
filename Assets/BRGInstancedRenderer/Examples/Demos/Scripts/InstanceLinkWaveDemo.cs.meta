@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: a210acde32d8d39429a4c5f2b3885d86
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Scripts/InstanceLinkWaveDemo.cs
+  uploadId: 1039128

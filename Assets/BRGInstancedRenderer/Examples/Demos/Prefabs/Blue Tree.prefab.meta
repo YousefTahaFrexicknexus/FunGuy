@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 590076e4b98f0df41a8ee9d9672c9d46
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Prefabs/Blue Tree.prefab
+  uploadId: 1039128

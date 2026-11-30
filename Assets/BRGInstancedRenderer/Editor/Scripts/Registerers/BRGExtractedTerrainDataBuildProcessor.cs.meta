@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: d2ff7f6cfe60c9d459928a20aa593331
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/Scripts/Registerers/BRGExtractedTerrainDataBuildProcessor.cs
+  uploadId: 1039128

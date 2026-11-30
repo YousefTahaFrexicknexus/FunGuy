@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 3cbcbe21ac76f8c468a381befefc172e
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {fileID: 2800000, guid: 23344635d10cc5d45969d6698b7243f3, type: 3}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Config/BRGPrototypeGroup.cs
+  uploadId: 1039128

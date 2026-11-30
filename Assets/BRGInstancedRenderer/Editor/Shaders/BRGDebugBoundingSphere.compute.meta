@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: b2f6603f0b10ffa4cb78ea9230a23e12
+ComputeShaderImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/Shaders/BRGDebugBoundingSphere.compute
+  uploadId: 1039128

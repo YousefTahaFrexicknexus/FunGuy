@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: bb309cd651f82bd45ade2aed06b2176b
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Instance Link Demo.unity
+  uploadId: 1039128

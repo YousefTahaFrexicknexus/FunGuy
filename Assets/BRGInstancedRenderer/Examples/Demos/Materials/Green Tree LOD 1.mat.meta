@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 807f349aa1f09594baa01adb45dcff4d
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Materials/Green Tree LOD
+    1.mat
+  uploadId: 1039128

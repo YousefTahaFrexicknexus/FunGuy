@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 598d2d9bdfaa85b468c2fedf2be16f47
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/Scripts/HDRP/HDRPDepthPrepassPatcher.cs
+  uploadId: 1039128

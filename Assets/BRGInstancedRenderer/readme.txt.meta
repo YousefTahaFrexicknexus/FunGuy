@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 54148385bca033e4da755d4178b75624
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/readme.txt
+  uploadId: 1039128

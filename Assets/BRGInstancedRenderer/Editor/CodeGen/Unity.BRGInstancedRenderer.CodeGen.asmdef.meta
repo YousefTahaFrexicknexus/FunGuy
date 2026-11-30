@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 413a6175eb874327ad0d43fc37227cba
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/CodeGen/Unity.BRGInstancedRenderer.CodeGen.asmdef
+  uploadId: 1039128

@@ -1,0 +1,27 @@
+{
+    "name": "BRGInstancedRenderer.Editor.URP",
+    "rootNamespace": "",
+    "references": [
+        "GUID:a0db7f6d07f36654a81d232d067b516e"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "URP_INSTALLED",
+        "!UNITY_SERVER"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.render-pipelines.universal",
+            "expression": "17.0.0",
+            "define": "URP_INSTALLED"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 6ccc53feb8e39ad419d9046137a30e23
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/Scripts/BRGCameraSettingsEditor.cs
+  uploadId: 1039128

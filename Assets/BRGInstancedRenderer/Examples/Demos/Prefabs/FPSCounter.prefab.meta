@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 18ef00e0ac532824190d8d36ccf010e2
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Prefabs/FPSCounter.prefab
+  uploadId: 1039128

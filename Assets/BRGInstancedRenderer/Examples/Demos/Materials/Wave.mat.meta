@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c9ff081c63c4ca74ba5bc67f8b4076e4
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Materials/Wave.mat
+  uploadId: 1039128

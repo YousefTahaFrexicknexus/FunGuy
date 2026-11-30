@@ -1,0 +1,74 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="LevelFlowWindow.uss" />
+    <ui:VisualElement name="levelFlowRoot" class="level-flow">
+        <ui:VisualElement class="header">
+            <ui:Label text="LEVEL FLOW" class="title" />
+            <ui:Label text="Find objects. Build variations. Arrange your level." class="subtitle" />
+        </ui:VisualElement>
+        <ui:VisualElement class="tabs">
+            <ui:Button name="searchTab" text="Search" class="tab-button" />
+            <ui:Button name="replaceTab" text="Replace" class="tab-button" />
+            <ui:Button name="shuffleTab" text="Shuffle" class="tab-button" />
+            <ui:Button name="randomizeTab" text="Randomize" class="tab-button" />
+        </ui:VisualElement>
+        <ui:VisualElement class="context">
+            <ui:Label name="scopeLabel" class="context-label" />
+            <ui:Label name="selectionLabel" class="selection-label" />
+            <ui:Label name="targetLabel" class="context-label" />
+        </ui:VisualElement>
+        <ui:ScrollView name="bodyScroll" class="body-scroll" mode="Vertical">
+            <ui:VisualElement name="searchPage" class="tab-page">
+                <ui:Label text="Find in the hierarchy" class="section-title" />
+                <ui:Label text="Search all loaded scenes, or the current Prefab Mode hierarchy. Search checks matches; Search &amp; Select also updates your selection." class="description" />
+                <ui:VisualElement name="searchControls" />
+                <ui:Label name="searchCountLabel" text="No search run yet." class="field-hint" />
+                <ui:VisualElement class="actions">
+                    <ui:Button name="searchButton" text="Search" class="action-button" />
+                    <ui:Button name="searchSelectButton" text="Search &amp; Select" class="action-button primary-action" />
+                </ui:VisualElement>
+                <ui:VisualElement name="searchStatus" />
+            </ui:VisualElement>
+            <ui:VisualElement name="replacePage" class="tab-page hidden">
+                <ui:Label text="Replace with prefabs" class="section-title" />
+                <ui:Label text="Each selected target is replaced by one randomly chosen prefab from your list. Every unique prefab has an equal chance." class="description" />
+                <ui:VisualElement name="replacementDropZone" class="drop-zone">
+                    <ui:Label text="Drop prefab assets here" class="drop-title" picking-mode="Ignore" />
+                    <ui:Label text="Drag one or several prefabs from the Project window." class="drop-description" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="prefabList" />
+                <ui:VisualElement class="list-actions">
+                    <ui:Button name="addPrefabButton" text="Add slot" class="list-button" />
+                    <ui:Button name="clearPrefabsButton" text="Clear list" class="list-button" />
+                </ui:VisualElement>
+                <ui:Label name="prefabCountLabel" class="field-hint" />
+                <ui:VisualElement name="replaceControls" />
+                <ui:VisualElement name="replaceWarning" />
+                <ui:VisualElement class="actions">
+                    <ui:Button name="replaceButton" text="Replace selected" class="action-button primary-action" />
+                </ui:VisualElement>
+                <ui:VisualElement name="replaceStatus" />
+            </ui:VisualElement>
+            <ui:VisualElement name="shufflePage" class="tab-page hidden">
+                <ui:Label text="Rearrange existing values" class="section-title" />
+                <ui:Label text="Each checked property is shuffled independently. Every target receives another target's value. Unchecked properties keep their values." class="description" />
+                <ui:VisualElement name="shuffleControls" />
+                <ui:Label text="Select at least two targets. Equal values may look unchanged. Position and rotation use your chosen space; scale is always local." class="field-hint" />
+                <ui:VisualElement class="actions">
+                    <ui:Button name="shuffleButton" text="Shuffle selected" class="action-button primary-action" />
+                </ui:VisualElement>
+                <ui:VisualElement name="shuffleStatus" />
+            </ui:VisualElement>
+            <ui:VisualElement name="randomizePage" class="tab-page hidden">
+                <ui:Label text="Create new variations" class="section-title" />
+                <ui:Label text="Generate a fresh value within each enabled range for every selected target. Unchecked properties keep their values." class="description" />
+                <ui:VisualElement name="randomizeControls" />
+                <ui:Label text="Rotation values are Euler angles in degrees. Reversed minimum and maximum values are sorted automatically. Scale is always local." class="field-hint" />
+                <ui:VisualElement class="actions">
+                    <ui:Button name="randomizeButton" text="Randomize selected" class="action-button primary-action" />
+                </ui:VisualElement>
+                <ui:VisualElement name="randomizeStatus" />
+            </ui:VisualElement>
+        </ui:ScrollView>
+        <ui:Label text="All changes support Undo / Redo. Save your scene or prefab to keep them." class="footer" />
+    </ui:VisualElement>
+</ui:UXML>

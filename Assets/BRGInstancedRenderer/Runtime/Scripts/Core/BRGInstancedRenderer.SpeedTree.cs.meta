@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: af1f8f785ef0a604e8d689f99fa62d76
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Core/BRGInstancedRenderer.SpeedTree.cs
+  uploadId: 1039128

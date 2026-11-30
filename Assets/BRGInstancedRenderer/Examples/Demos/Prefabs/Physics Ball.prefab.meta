@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 302530db923ddef4aa71262b832b251b
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Prefabs/Physics Ball.prefab
+  uploadId: 1039128

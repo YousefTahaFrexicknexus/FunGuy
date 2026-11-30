@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 1a1eb4081d5c2fd4eb5cf5c18586a2d8
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Scripts/SpinCamera.cs
+  uploadId: 1039128

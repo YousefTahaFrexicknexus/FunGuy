@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: b4a3cb0e57557a74884b412139f933c8
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Core/HDRP/BRGCullingInjectorHDRP.cs
+  uploadId: 1039128

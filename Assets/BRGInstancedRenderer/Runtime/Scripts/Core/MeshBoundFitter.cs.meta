@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 725ab231bd3089d4bb8bf0ac7be06765
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Core/MeshBoundFitter.cs
+  uploadId: 1039128

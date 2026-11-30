@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 34293ac14026aa0439657a53d0771d24
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Materials/White Tree LOD
+    2.mat
+  uploadId: 1039128

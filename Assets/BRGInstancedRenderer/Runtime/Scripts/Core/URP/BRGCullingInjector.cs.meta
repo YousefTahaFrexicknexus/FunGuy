@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: ed0cb5b1a6b0fb64184eec62e7fefad7
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Core/URP/BRGCullingInjector.cs
+  uploadId: 1039128

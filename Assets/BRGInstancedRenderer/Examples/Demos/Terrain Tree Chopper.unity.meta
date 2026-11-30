@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 2d06498fe2ba9ff458f8dc895fceb0f5
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Examples/Demos/Terrain Tree Chopper.unity
+  uploadId: 1039128

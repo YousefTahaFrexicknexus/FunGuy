@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: da6cf102036b4e10946bd942e0f75244
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Core/GPUDrivenBridge/BRGHDRPDepthPrepassBridge.cs
+  uploadId: 1039128

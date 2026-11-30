@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 7feb5be4a2e64966bdbd7b4b0ee668ab
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/Scripts/HDRP/HDRPLegacyPatchWarning.cs
+  uploadId: 1039128

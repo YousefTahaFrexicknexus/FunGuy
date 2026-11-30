@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 3d6112b47918b8b458b436dbd35b629b
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Shaders/BRGIRTerrainTextureGrass.shader
+  uploadId: 1039128

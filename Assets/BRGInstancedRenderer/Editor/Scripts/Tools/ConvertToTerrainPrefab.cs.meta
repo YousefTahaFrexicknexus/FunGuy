@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 8da1378fd7fdde542ace6e1340fa499f
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/Scripts/Tools/ConvertToTerrainPrefab.cs
+  uploadId: 1039128

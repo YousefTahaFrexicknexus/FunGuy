@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 2d451e643fb25144dba730e5ba25f123
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Config/BRGMeshLodData.cs
+  uploadId: 1039128

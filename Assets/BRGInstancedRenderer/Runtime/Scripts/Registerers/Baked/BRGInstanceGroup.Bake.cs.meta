@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: fa378f4f7a24ce14fb36242b63471df3
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Runtime/Scripts/Registerers/Baked/BRGInstanceGroup.Bake.cs
+  uploadId: 1039128

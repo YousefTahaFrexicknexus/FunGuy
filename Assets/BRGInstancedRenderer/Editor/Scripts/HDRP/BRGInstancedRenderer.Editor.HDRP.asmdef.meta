@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f91e72f00fbe95d43b6090e94ad6c9ae
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 359700
+  packageName: BRG Instanced Renderer
+  packageVersion: 1.6.2
+  assetPath: Assets/BRGInstancedRenderer/Editor/Scripts/HDRP/BRGInstancedRenderer.Editor.HDRP.asmdef
+  uploadId: 1039128
