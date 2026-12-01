@@ -96,6 +96,24 @@ public class BlockSpawner : MonoBehaviour
     private bool _initialized;
     private bool _runFlowManaged;
 
+    // Opt-in only when the isolated authored prototype adds this component to the spawner.
+    // Cache once; production finite/Infinite scenes have no provider and retain their path.
+    private bool _fixedProviderResolved;
+    private AuthoredFixedEnvironmentProvider _fixedProvider;
+    private AuthoredFixedEnvironmentProvider FixedProvider
+    {
+        get
+        {
+            if (!_fixedProviderResolved)
+            {
+                _fixedProvider = GetComponent<AuthoredFixedEnvironmentProvider>();
+                _fixedProviderResolved = true;
+            }
+            return _fixedProvider;
+        }
+    }
+    public bool IsAuthoredFixedMode => FixedProvider != null;
+
     public bool IsRunFlowManaged => _runFlowManaged;
 
     public float MaximumDistance => Mathf.Max(0f, maximumDistance);
@@ -137,7 +155,7 @@ public class BlockSpawner : MonoBehaviour
 
         UpdatePoolCapacity();
 
-        if (Application.isPlaying && preloadFutureBlockRenderAssets)
+        if (Application.isPlaying && preloadFutureBlockRenderAssets && FixedProvider == null)
             PreloadFutureBlockRenderAssets();
     }
 
@@ -222,6 +240,11 @@ public class BlockSpawner : MonoBehaviour
 
     public void UpdateStreaming()
     {
+        if (FixedProvider != null)
+        {
+            FixedProvider.UpdateFixedStreaming();
+            return;
+        }
         if (!_initialized || player == null) return;
         CheckAndSpawn();
         CheckAndDespawn();
@@ -231,6 +254,12 @@ public class BlockSpawner : MonoBehaviour
     // looking beyond the environment's normal player-relative lookahead.
     public void EnsureSpawnedThrough(float worldZ)
     {
+        if (FixedProvider != null)
+        {
+            if (!_initialized) ResetSpawner();
+            FixedProvider.EnsureReadyThrough(worldZ);
+            return;
+        }
         if (!_initialized) ResetSpawner();
         while (!_sequenceFinished && _nextSpawnZ <= worldZ)
         {
@@ -334,6 +363,19 @@ public class BlockSpawner : MonoBehaviour
     /// </summary>
     public void ResetSpawner()
     {
+        if (FixedProvider != null)
+        {
+            if (_activeBlocks.Count != 0)
+                throw new System.InvalidOperationException("Cannot enter authored fixed mode while streamed blocks exist.");
+            // Fail closed: provider checks scene, all 15 linked segments and colliders
+            // before coordinator builds the generated grid.
+            FixedProvider.ResetFixedEnvironment(blockSequence, initialSpawnZ, MaximumDistance);
+            _initialized = true;
+            _nextSpawnZ = FixedProvider.AuthoredEndZ;
+            _sequenceIndex = 0;
+            _sequenceFinished = true;
+            return;
+        }
         UpdatePoolCapacity();
         ClearSpawnedBlocks();
         _initialized = true;
@@ -348,6 +390,16 @@ public class BlockSpawner : MonoBehaviour
 
     public void ClearSpawnedBlocks()
     {
+        if (FixedProvider != null)
+        {
+            // Clear readiness only; never destroy prefab-linked scene geometry.
+            FixedProvider.ClearFixedEnvironment();
+            _initialized = false;
+            _nextSpawnZ = initialSpawnZ;
+            _sequenceIndex = 0;
+            _sequenceFinished = false;
+            return;
+        }
         foreach (SpawnedBlock block in _activeBlocks) RecycleBlock(block);
         _activeBlocks.Clear();
         _sequenceIndex = 0;
@@ -461,6 +513,11 @@ public class BlockSpawner : MonoBehaviour
     {
         if (output == null) return;
         output.Clear();
+        if (FixedProvider != null)
+        {
+            FixedProvider.CopyFixedViews(output);
+            return;
+        }
         foreach (SpawnedBlock block in _activeBlocks)
             if (block.Instance != null && block.Instance.activeInHierarchy)
                 output.Add(new ActiveBlockView(block.Instance, block.Prefab,
@@ -468,7 +525,8 @@ public class BlockSpawner : MonoBehaviour
     }
 
     /// <summary>Returns how many blocks are currently alive in the scene.</summary>
-    public int ActiveBlockCount => _activeBlocks.Count;
+    public int ActiveBlockCount => FixedProvider != null && FixedProvider.IsEnvironmentReady
+        ? FixedProvider.SegmentCount : _activeBlocks.Count;
 
     /// <summary>Inactive environment instances retained for reuse; bounded by maxPooledBlocks.</summary>
     public int PooledBlockCount => _pooledBlockCount;

@@ -1,0 +1,163 @@
+{
+    "prototypeScenePath": "Assets/_Game/Scenes/MushroomRunnerAuthoredCoursePrototype.unity",
+    "prototypeSceneGuid": "87a627f881c83ef42b018f3306568312",
+    "originalSceneGuid": "934e6d4d12711724b8b9095e02006c17",
+    "spawnStartZ": 0.0,
+    "finiteGenerationEndZ": 2360.0,
+    "authoredEndZ": 2400.0,
+    "sequenceLoop": true,
+    "placedCount": 15,
+    "planCount": 15,
+    "placements": [
+        {
+            "ordinal": 0,
+            "sourceIndex": 0,
+            "startZ": 0.0,
+            "endZ": 160.0,
+            "stableId": "ACSEG_000_SRC_00_Z0000000_0000160",
+            "blockDataGuid": "cbcaba01cab90224f96ca9ba66f93283",
+            "prefabGuid": "9c471c991dac0014cbd34fbfda0a74ae",
+            "prefabPath": "Assets/_Game/Prefab/Environment/Fantasy forrest - Swamp/160x160/Block_1_1 - FantasyForrest Easy.prefab"
+        },
+        {
+            "ordinal": 1,
+            "sourceIndex": 1,
+            "startZ": 160.0,
+            "endZ": 320.0,
+            "stableId": "ACSEG_001_SRC_01_Z0000160_0000320",
+            "blockDataGuid": "b36b27459f2b9e74996cef2564f95150",
+            "prefabGuid": "7534c03f82399094c9d9c2e37311c928",
+            "prefabPath": "Assets/_Game/Prefab/Environment/Fantasy forrest - Swamp/160x160/Block_1_2 - FantasyForrest Easy.prefab"
+        },
+        {
+            "ordinal": 2,
+            "sourceIndex": 2,
+            "startZ": 320.0,
+            "endZ": 480.0,
+            "stableId": "ACSEG_002_SRC_02_Z0000320_0000480",
+            "blockDataGuid": "a0f63c73c9b2cdd40bf637f8cfb88e86",
+            "prefabGuid": "a2c6672e52b0a5e4b8eb0d6cf7336422",
+            "prefabPath": "Assets/_Game/Prefab/Environment/Fantasy forrest - Swamp/160x160/Block_1_3- FantasyForrest Easy.prefab"
+        },
+        {
+            "ordinal": 3,
+            "sourceIndex": 3,
+            "startZ": 480.0,
+            "endZ": 640.0,
+            "stableId": "ACSEG_003_SRC_03_Z0000480_0000640",
+            "blockDataGuid": "150ec278e1552444f8f394eaf20983dd",
+            "prefabGuid": "56d3de8f57249ba4ea55095f90b6305a",
+            "prefabPath": "Assets/_Game/Prefab/Environment/Fantasy forrest - Spring/160x160/Block_1_1 - FantasyForrest.prefab"
+        },
+        {
+            "ordinal": 4,
+            "sourceIndex": 4,
+            "startZ": 640.0,
+            "endZ": 800.0,
+            "stableId": "ACSEG_004_SRC_04_Z0000640_0000800",
+            "blockDataGuid": "92ed72916468b4a408f524e9f93c4478",
+            "prefabGuid": "d9105a63c15e79145ba729120de03d81",
+            "prefabPath": "Assets/_Game/Prefab/Environment/Fantasy forrest - Spring/160x160/Block_1_2 - FantasyForrest.prefab"
+        },
+        {
+            "ordinal": 5,
+            "sourceIndex": 5,
+            "startZ": 800.0,
+            "endZ": 960.0,
+            "stableId": "ACSEG_005_SRC_05_Z0000800_0000960",
+            "blockDataGuid": "1b1359935ef562f428f182e1749159ea",
+            "prefabGuid": "7e38e0f182b0eff4d940952244674dc8",
+            "prefabPath": "Assets/_Game/Prefab/Environment/Fantasy forrest - Spring/160x160/Block_1_3- FantasyForrest.prefab"
+        },
+        {
+            "ordinal": 6,
+            "sourceIndex": 6,
+            "startZ": 960.0,
+            "endZ": 1120.0,
+            "stableId": "ACSEG_006_SRC_06_Z0000960_0001120",
+            "blockDataGuid": "f73081278d420744283eb8de525ca365",
+            "prefabGuid": "084483115ed547a46913668922539dcb",
+            "prefabPath": "Assets/_Game/Prefab/Environment/Fantasy forrest - Spring/160x160/Block_1_4- FantasyForrest 1.prefab"
+        },
+        {
+            "ordinal": 7,
+            "sourceIndex": 7,
+            "startZ": 1120.0,
+            "endZ": 1280.0,
+            "stableId": "ACSEG_007_SRC_07_Z0001120_0001280",
+            "blockDataGuid": "d95d81f8ed4998a4ca9f8bc906341843",
+            "prefabGuid": "b6de26a9714a2f6428c66dd3972a9623",
+            "prefabPath": "Assets/_Game/Prefab/Environment/Fantasy forrest - Fall/160x160/Block_1_1 - FantasyForrest.prefab"
+        },
+        {
+            "ordinal": 8,
+            "sourceIndex": 8,
+            "startZ": 1280.0,
+            "endZ": 1440.0,
+            "stableId": "ACSEG_008_SRC_08_Z0001280_0001440",
+            "blockDataGuid": "a90aa9f9f9c4dac4695d527f34d41a7d",
+            "prefabGuid": "9965bb94e2301454aad93f2e3cabc1ed",
+            "prefabPath": "Assets/_Game/Prefab/Environment/Fantasy forrest - Fall/160x160/Block_1_2 - FantasyForrest.prefab"
+        },
+        {
+            "ordinal": 9,
+            "sourceIndex": 9,
+            "startZ": 1440.0,
+            "endZ": 1600.0,
+            "stableId": "ACSEG_009_SRC_09_Z0001440_0001600",
+            "blockDataGuid": "e552f8db8049f374f82a6bf011caaf6f",
+            "prefabGuid": "c7b02d056d114554e9b63ea72b2fe83f",
+            "prefabPath": "Assets/_Game/Prefab/Environment/Fantasy forrest - Fall/160x160/Block_1_3- FantasyForrest.prefab"
+        },
+        {
+            "ordinal": 10,
+            "sourceIndex": 10,
+            "startZ": 1600.0,
+            "endZ": 1760.0,
+            "stableId": "ACSEG_010_SRC_10_Z0001600_0001760",
+            "blockDataGuid": "8614dce0e4f88f64bb247b0e037a3906",
+            "prefabGuid": "03b5335fd2f365145b3fc319ada31bef",
+            "prefabPath": "Assets/_Game/Prefab/Environment/Fantasy forrest - Spring/160x160/Block_1_4- FantasyForrest 2.prefab"
+        },
+        {
+            "ordinal": 11,
+            "sourceIndex": 11,
+            "startZ": 1760.0,
+            "endZ": 1920.0,
+            "stableId": "ACSEG_011_SRC_11_Z0001760_0001920",
+            "blockDataGuid": "75ca3280b53bccc428f3ab82069b33fc",
+            "prefabGuid": "9607d354cbcbfa044ad2f1e86468cbb4",
+            "prefabPath": "Assets/_Game/Prefab/Environment/Fantasy forrest - Swamp/160x160/Block_1_1 - FantasyForrest.prefab"
+        },
+        {
+            "ordinal": 12,
+            "sourceIndex": 12,
+            "startZ": 1920.0,
+            "endZ": 2080.0,
+            "stableId": "ACSEG_012_SRC_12_Z0001920_0002080",
+            "blockDataGuid": "7d92920fcca1d8e4999817637918a1fd",
+            "prefabGuid": "39ab35b47c8c7d84db2c7762fd464603",
+            "prefabPath": "Assets/_Game/Prefab/Environment/Fantasy forrest - Swamp/160x160/Block_1_2 - FantasyForrest.prefab"
+        },
+        {
+            "ordinal": 13,
+            "sourceIndex": 13,
+            "startZ": 2080.0,
+            "endZ": 2240.0,
+            "stableId": "ACSEG_013_SRC_13_Z0002080_0002240",
+            "blockDataGuid": "d4a7fc7c38df44242b89930a67971135",
+            "prefabGuid": "37bca43371edcef45b912cb696acc380",
+            "prefabPath": "Assets/_Game/Prefab/Environment/Fantasy forrest - Swamp/160x160/Block_1_3- FantasyForrest.prefab"
+        },
+        {
+            "ordinal": 14,
+            "sourceIndex": 14,
+            "startZ": 2240.0,
+            "endZ": 2400.0,
+            "stableId": "ACSEG_014_SRC_14_Z0002240_0002400",
+            "blockDataGuid": "8614dce0e4f88f64bb247b0e037a3906",
+            "prefabGuid": "03b5335fd2f365145b3fc319ada31bef",
+            "prefabPath": "Assets/_Game/Prefab/Environment/Fantasy forrest - Spring/160x160/Block_1_4- FantasyForrest 2.prefab"
+        }
+    ]
+}
