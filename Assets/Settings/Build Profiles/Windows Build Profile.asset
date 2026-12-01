@@ -21,11 +21,7 @@ MonoBehaviour:
   m_OverrideGlobalSceneList: 1
   m_Scenes:
   - m_enabled: 1
-    m_path: Assets/_Game/Scenes/MainMenuPGC.unity
-  - m_enabled: 1
     m_path: Assets/_Game/Scenes/MushroomRunnerGameplay.unity
-  - m_enabled: 1
-    m_path: Assets/_Game/Scenes/MushroomRunnerGameplay_Infinite.unity
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
@@ -177,6 +173,8 @@ MonoBehaviour:
     - line: '|   preloadedAssets:'
     - line: '|   - {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b,
         type: 3}'
+    - line: '|   - {fileID: 11400000, guid: c91638c46c4841c48adde7feecfd0519, type:
+        2}'
     - line: '|   metroInputSource: 0'
     - line: '|   wsaTransparentSwapchain: 0'
     - line: '|   m_HolographicPauseOnTrackingLoss: 1'
