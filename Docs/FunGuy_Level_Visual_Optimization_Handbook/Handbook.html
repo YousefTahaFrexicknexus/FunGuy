@@ -1,0 +1,506 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FunGuy — Level Visual & Optimization Handbook</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f8;color:#20262d;font:16px/1.65 system-ui,Segoe UI,sans-serif}nav{width:280px;position:fixed;top:0;bottom:0;overflow:auto;background:#15252b;color:white;padding:22px}nav strong{display:block;font-size:20px;line-height:1.3;margin-bottom:18px}nav a{display:block;color:#d9e7e5;text-decoration:none;padding:8px 0;border-bottom:1px solid #ffffff22;font-size:14px;line-height:1.4}nav a:hover{color:#fff}main{margin-left:280px;max-width:1450px;padding:34px 46px}section{background:white;border:1px solid #dde3e6;border-radius:12px;padding:28px 36px;margin:0 0 28px;scroll-margin-top:16px}h2{font-size:30px;line-height:1.18;color:#173e3d;margin-top:0;margin-bottom:16px}h3{font-size:22px;line-height:1.25;color:#225956;border-bottom:1px solid #e0e9e6;padding-bottom:6px;margin-top:30px}h4{font-size:18px;color:#284d4a}a{color:#146a65}code{overflow-wrap:anywhere;background:#eef3f3;padding:2px 4px;border-radius:4px;font-size:0.88em}p,li{overflow-wrap:anywhere}figure{margin:24px 0}img{display:block;max-width:100%;height:auto;border-radius:8px;border:1px solid #dfe4e8}figcaption{font-size:13px;color:#667178;margin-top:6px}.tablewrap{overflow:auto;margin:20px 0}table{border-collapse:collapse;font-size:14px;width:100%}th,td{border:1px solid #dce4e3;padding:10px;text-align:left;vertical-align:top}th{background:#e6f0ed;color:#154644}tr:nth-child(even){background:#f8faf9}@media(max-width:900px){nav{position:relative;width:100%;height:auto}main{margin:0;padding:12px}section{padding:20px}}@media print{nav{display:none}main{margin:0;padding:0}section{border:0;page-break-before:always;padding:0}a{color:inherit}figure{break-inside:avoid}tr{break-inside:avoid}}</style></head><body><nav><strong>FunGuy<br>Level Handbook</strong><a href="#readme">FunGuy — Level Visual &amp; Optimization Handbook</a><a href="#01_current_main_audit">01 — Current main audit</a><a href="#02_graphics_and_renderer">02 — Graphics, quality and URP Renderer</a><a href="#03_lighting_and_apv">03 — Lighting, static GI and Adaptive Probe Volumes</a><a href="#04_postprocessing_materials_atmosphere">04 — Post-processing, materials, water, fog and shafts</a><a href="#05_geometry_prefabs_assets">05 — Geometry, prefabs and assets</a><a href="#06_level_authoring_and_generation">06 — Level authoring and generation</a><a href="#07_profiling_and_performance">07 — Performance evidence and diagnosing main&#x27;s 40 FPS</a><a href="#08_new_level_checklist">08 — New-level production checklist and traceable changes</a><a href="#09_visual_reference_gallery">09 — Visual reference gallery</a></nav><main><section id="readme"><h2>FunGuy — Level Visual &amp; Optimization Handbook</h2>
+<p><strong>Version 1.0 | 2026-12-01 | Unity 6000.3.9f1 / URP | Prepared for building new levels independently</strong></p>
+<p>This is a reproduction guide, not a migration patch. Current main was audited at commit <code>45771b1261956a83479b0cbbd16d3d8efbe2c797</code> (November 30, Level 1 + Level 2 WIP), local origin/main identical. Test-Great-Look HEAD <code>680f9406af541d0e2ce75c81615f6c41b5e966b7</code> plus actual saved test assets. Neither branch was switched or modified for this audit; only documentation/evidence created on the current working branch. Main was read directly using Git objects and SHA-verified local LFS contents. No current-main player build or runtime profiling was performed, so the reported 40 FPS is a user observation, not an independently verified matched measurement.</p>
+<figure><a href="Images/01_Final_Spring.jpg"><img loading="lazy" src="Images/01_Final_Spring.jpg" alt="Finished Spring actual Windows player"></a><figcaption>Finished Spring actual Windows player</figcaption></figure>
+<h3>Read in this order</h3>
+<div class="tablewrap"><table><thead><tr><th>Chapter</th><th>What you will learn</th></tr></thead><tbody>
+<tr><td><a href="#01_current_main_audit">01 — Current main audit</a></td><td>Actual current branch settings, WIP levels, duplicate-generation risk, why 40 vs 200 is not a fair comparison yet</td></tr>
+<tr><td><a href="#02_graphics_and_renderer">02 — Graphics, quality &amp; renderer</a></td><td>Exact inspector steps, PC/mobile differences, GRD, shadows, SSAO, MSAA, HDR</td></tr>
+<tr><td><a href="#03_lighting_and_apv">03 — Lighting &amp; Adaptive Probe Volumes</a></td><td>Direct light, static contributors, bark-only bake proxies, APV setup and shader compatibility</td></tr>
+<tr><td><a href="#04_postprocessing_materials_atmosphere">04 — Post-processing, materials &amp; atmosphere</a></td><td>Global profiles, biome grades, camera trigger, emerald atlas, matte grass, water, fog, shafts</td></tr>
+<tr><td><a href="#05_geometry_prefabs_assets">05 — Geometry, prefab &amp; asset optimization</a></td><td>Grass, coins, Lotus, mushrooms, LOD, animation, textures, collision safety</td></tr>
+<tr><td><a href="#06_level_authoring_and_generation">06 — Level authoring &amp; generation</a></td><td>Fixed environment vs streaming, prevent overlap, route caps, camera composition, practical new-level recipe</td></tr>
+<tr><td><a href="#07_profiling_and_performance">07 — Performance evidence &amp; bottleneck diagnosis</a></td><td>Actual ms savings from controlled historical tests, Editor submission differences, final standalone performance and main investigation protocol</td></tr>
+<tr><td><a href="#08_new_level_checklist">08 — Production checklist &amp; change ledger</a></td><td>Step-by-step reusable checklist with signoff, file paths, rejected experiments, and remaining risks</td></tr>
+<tr><td><a href="#09_visual_reference_gallery">Image gallery</a></td><td>Actual captured visual comparisons (not current-main captures)</td></tr>
+<tr><td><a href="Change_Ledger.csv">Change ledger CSV</a></td><td>Searchable setting/asset, previous and selected values, evidence category</td></tr>
+<tr><td><a href="Evidence/MainAudit.json">Source audit JSON</a></td><td>Read-only serialized scene and prefab census from current main</td></tr>
+<tr><td><a href="Evidence/MainProfiles.json">Main volume profile values</a></td><td>Raw serialized PC/mobile Volume overrides</td></tr>
+<tr><td><a href="Evidence/LevelPlacements.txt">Main level placements</a></td><td>Actual prefab placement Zs and activation overrides</td></tr>
+</tbody></table></div>
+<h3>Most important conclusions</h3>
+<ol>
+<li>Verify the real build scene, API, resolution, FPS cap and active URP before comparing. Main&#x27;s Windows build profile currently lists the old finite/infinite scenes and menu, not Level_1/Level_2. Main Standalone defaults to Mobile and excludes PC. The test profiling player deliberately selects PC and runs uncapped. Main GameplayManager requests 60 FPS. A requested cap is not evidence of a 40 FPS bottleneck.</li>
+<li>Main WIP levels mix authored blocks with an active procedural BlockSpawner (6 pre-spawn, 200m ahead, 20m behind); Level_2 contains five same-Z pairs of authored root placements. Check which are active and whether generated blocks overlap them. Correct this before lowering visuals. The prototype uses one fixed environment owner, no duplicated generation, 15 sections resident and separate pooled gameplay grid.</li>
+<li>Preserve the look first: one directional sun, selective small-detail shadow reductions, compatible batching, indirect baked light where justified, authored biome grades and landmark composition. Do not remove canopy shadows or force distant LOD indiscriminately.</li>
+<li>Main&#x27;s Mobile pipeline already has GRD enabled, SSAO absent, no MSAA, HDR off, 512 atlas and one cascade. Test PC is higher quality in several respects. Main&#x27;s PC pipeline has GRD off, SSAO full, 4 cascades, 2048 atlas. Do not copy 120m shadows, HDR, SSAO or APV to Mobile just because test PC is fast.</li>
+<li>FPS is the reciprocal of whole-frame duration; 40 FPS = 25ms, 200 FPS = 5ms. Historical matched tests measured meaningful savings, but no single tested setting accounts for the claimed ~20ms gap. Main current runtime cause is unresolved until matched profiling. Use the measured evidence, not speculative sums.</li>
+</ol>
+<p><strong>Evidence labels:</strong> [PLAYER-MS] real standalone paired GPU timing; [EDITOR-DRAWS] matched submission counters, not GPU ms; [VISUAL] matched image changes, not GPU cost; [THEORY] workload direction, not measured savings; [MAIN-STATIC] current main serialized/source evidence, runtime not verified. Historical 2026-11-10 player is not current main. P08 quality comparison is not a before/after comparison of two branches.</p></section><section id="01_current_main_audit"><h2>01 — Current main audit</h2>
+<p><a href="#readme">Back to handbook</a></p>
+<h3>1. Snapshot and exact scene selection</h3>
+<p>Main = 45771b12, November 30 22:26 +03, Level 1 + Level 2 (WIP). The cached origin/main ref matches; no network fetch was performed. Test = 680f9406, final. Inspect main without switching the working directory: <code>git show main:ProjectSettings/QualitySettings.asset</code> etc. The audit resolved actual Git LFS scene blobs from the local object store and verified SHA256. It mapped 5,384 main asset GUIDs and audited 72 unique referenced prefab sources (no missing source prefab files). See Evidence. Unity YAML counts are serialized records, not an expanded or culled runtime hierarchy. Nested prefabs and overrides are not fully evaluated; do not call these runtime draw counts.</p>
+<div class="tablewrap"><table><thead><tr><th>Main scene</th><th>Environment block prefab placements (excluding Other)</th><th>All top-level serialized PrefabInstance records</th><th>Scene-local cast-shadow overrides</th></tr></thead><tbody>
+<tr><td>Level_1.unity</td><td>13</td><td>18</td><td>0</td></tr>
+<tr><td>Level_2.unity</td><td>18</td><td>23</td><td>0</td></tr>
+<tr><td>MushroomRunnerGameplay.unity</td><td>0</td><td>6</td><td>0</td></tr>
+<tr><td>MushroomRunnerGameplay_Infinite.unity</td><td>0</td><td>6</td><td>0</td></tr>
+<tr><td>Test authored prototype</td><td>15</td><td>21</td><td>441</td></tr>
+</tbody></table></div>
+<p>The zero in original gameplay scenes is not zero environment in Play: their spawner generates it. The 441 test overrides are serialized fields (364 grass + 77 Lotus flower), not a count of simultaneous visible casters.</p>
+<h4>What build actually runs?</h4>
+<p>Main <code>Assets/Settings/Build Profiles/Windows Build Profile.asset</code> has override scene list enabled:</p>
+<ul>
+<li>MainMenuPGC.unity</li>
+<li>MushroomRunnerGameplay.unity</li>
+<li>MushroomRunnerGameplay_Infinite.unity</li>
+</ul>
+<p>Neither WIP Level_1 nor Level_2 is included in this saved Windows profile. Global EditorBuildSettings only lists MushroomRunnerGameplay. MainMenu loads configured scene strings and checks Application.CanStreamedLevelBeLoaded. <strong>Before performance comparison, identify the actual executable and scene path at runtime.</strong> If the 40 FPS build uses a locally changed scene list, it may not correspond to the committed profile. Add the intended level in a separate QA build profile, and don&#x27;t change shipping scene list without review.</p>
+<h3>2. Current main quality mismatch</h3>
+<p>Project Settings &gt; Quality:</p>
+<ul>
+<li>Mobile tier index0. Standalone default0, PC tier excluded from Standalone as well as Android/iPhone. Actual default Windows = Mobile.</li>
+<li>PC tier index1, LOD bias2; Mobile LOD bias1. Test PC tier included in Standalone, default1, LOD bias2.5. Actual effective URP depends on QualitySettings.renderPipeline; Graphics fallback = Custom_Mobile_RPAssett (not always active).</li>
+<li><code>Assets/_Game/Scripts/Gameplay/GameplayManager.cs</code>: Init calls Set_FrameRate(60), which sets Application.targetFrameRate. GlobalManager contains another 60-setting path whose InitApplicationSettings is currently commented out in Start. Test profiler uses uncapped, no vsync; actual measurement logs verify &gt;60 frame rate. Cap is a comparison difference, not proof why main reaches 40.</li>
+<li><code>Assets/_Game/Prefab/Environment/Other.prefab</code> contains global volume weight .436 and PostProcessingPlatformController. PC/Editor/desktop selects PC_PP_Profile, mobile selects Mobile_PP_Profile. Thus a Windows build can use Mobile URP and PC post-processing at once. Audit actual selected profile, not just the asset assigned in inspector before Play.</li>
+<li>Windows profile requests 1920x1080, DX12 then DX11 serialized graphics API list, development off, frame timings disabled. Actual resolution/API may differ when launched; test specifically forced DX12, 1920x1080 native, scale1, Development.</li>
+<li>Scene cameras both serialized active and enabled (SlingShotCamera/Camera), near .3, far200, FOV85.92956, HDR/MSAA allowed, URP post enabled, FXAA. GameplayManager toggles them on launch/reset. Don&#x27;t assume both render simultaneously; inspect Frame Debugger in actual gameplay and during transition.</li>
+<li>Each WIP level direct directional light intensity1.3, warm near-white, shadows None, realtime; Other prefab has mixed directional intensity2 warm RGB(1,.799,.429), soft shadow strength .35, original rotation(90,0,0). Both source light records exist. Check actual enabled state and scene overrides; avoid stacking redundant directionals. Prototype kept warm side sun, disabled secondary light.</li>
+</ul>
+<h3>3. Most urgent investigation: authored plus streamed duplicate environment</h3>
+<p>Main Level_1 and Level_2 both serialize an enabled active EnvironmentBlockSpawner plus RunFlowCoordinator with initializeRunOnStart true, linked to spawner and grid. Each spawner has six nonempty BlockData sequence entries, preSpawnCount6, spawnAheadDistance200, initialSpawnZ0, maximumDistance2360, despawnBehind20, loopSequence1. Main BlockSpawner.ResetSpawner clears only the tracked spawned instances then creates sequence instances through Instantiate. RunFlowCoordinator claims the generation systems and calls ResetSpawner, EnsureSpawnedThrough, BuildInitialGrid; subsequent UpdateStreaming. It does not recognize manually placed environment roots. Both WIP levels have hand-placed root blocks outside the spawner&#x27;s empty BlocksParent (transform fileID1133339271). Level_1 has placements at Z0,160,320,480,640,800,960,1120,1280,1440,1760,2080,2400. Level_2 repeats the first five positions with additional Spring prefabs: Z0,160,320,480,640. These may be deliberate variants or editing work. Their runtime enabled state and spatial mesh overlap must be checked; YAML alone cannot prove how many render at once.</p>
+<p><strong>Step-by-step check in main:</strong></p>
+<ol>
+<li>Open Level_2 in your own working copy. Duplicate scene as QA if needed. Do not delete prefab variants yet.</li>
+<li>Play, pause after startup, expand Environmental and the spawner&#x27;s blocksParent plus all authored roots. Count active authored sections and runtime-generated blocks; check names ending _Z0 etc. Compare world bounds, active state and colliders. Check at Z0–640.</li>
+<li>In Frame Debugger select the main camera. Look for repeated identical mesh/material batches, repeated shadow draws and ground geometry drawn twice. In Profiler CPU Timeline check Instantiate, Awake, physics and GC; GPU timings check opaque, shadow, transparent costs.</li>
+<li>Make a reversible QA variant with a single source of environment geometry. If fixed level, keep intended hand-placed blocks and suppress generation by a fixed provider integrated with run flow; don&#x27;t simply disable spawner GameObject if coordinator requires its interface. If procedural, remove/disable manual placeholders from runtime and use spawner as sole owner. For variants ensure only one block occupies each intended slot. Preserve colliders and surface tags.</li>
+<li>Repeat identical camera/seed/quality, record 20–30 seconds and moving pass, compare CPU/GPU p50/p95/p99, memory and actual visible image. Only then call this a measured cause of 40 FPS.</li>
+</ol>
+<p>The previous prototype&#x27;s fixed provider was implemented specifically to avoid this class of problem. It is a design principle you can independently implement in current levels; copying our old scripts into your changed gameplay branch is not recommended.</p>
+<h3>4. What is NOT known</h3>
+<p>The current main&#x27;s actual 40-FPS frame CPU/GPU profile, active WIP variants, exact player build revision and live render configuration were not captured. Main Mobile URP is already cheaper on paper than selected PC for several features. So don&#x27;t blame SSAO on Windows default Mobile (its renderer has no SSAO), don&#x27;t claim GRD is disabled on every main platform, don&#x27;t treat cap removal as eliminating 20ms workload, and don&#x27;t add individual historical ms savings. Chapter 07 gives the measurement plan to determine the real limiting system.</p></section><section id="02_graphics_and_renderer"><h2>02 — Graphics, quality and URP Renderer</h2>
+<p><a href="#readme">Back to handbook</a></p>
+<h3>Start here: make two quality assets, not one universal profile</h3>
+<p>In Project Settings &gt; Graphics inspect Default Render Pipeline. In Quality inspect the platform&#x27;s selected tier and its Render Pipeline Asset. Duplicate your target URP asset and the renderer data it references (assign duplicate in Renderer List, default renderer index0). Save separate Mobile and PC QA assets. Changing a shared renderer feature affects every RP pointing to it; duplicating only RP is not enough for SSAO. Test branch uses scene-owned P07 RP and P04 renderer; the original PC and Mobile assets remain independent. Use runtime QA toggles only in Development and restore after test. Never ship an uncapped test tool.</p>
+<h4>Exact comparison (serialized main vs selected prototype)</h4>
+<div class="tablewrap"><table><thead><tr><th>Setting / Inspector location</th><th>Main Mobile</th><th>Main PC</th><th>Final test PC (P07)</th><th>Action for new levels</th></tr></thead><tbody>
+<tr><td>Quality default for Windows</td><td>Yes</td><td>Excluded</td><td>PC included, selected</td><td>choose intended tier</td></tr>
+<tr><td>Render Scale (Quality)</td><td>1</td><td>1</td><td>1</td><td>keep 1 for fair test</td></tr>
+<tr><td>HDR (Quality)</td><td>Off</td><td>On</td><td>On</td><td>mobile test separately</td></tr>
+<tr><td>MSAA (Quality)</td><td>Off (1 sample)</td><td>Off</td><td>2x</td><td>only if edges need</td></tr>
+<tr><td>Depth Texture (Rendering)</td><td>Off asset</td><td>On</td><td>On</td><td>camera may override; needed effects</td></tr>
+<tr><td>Opaque Texture</td><td>Off</td><td>On</td><td>On, downsampling 1</td><td>water/refraction uses it; inspect</td></tr>
+<tr><td>Rendering Path (Renderer)</td><td>Forward+</td><td>Forward+</td><td>Forward+</td><td>preserve if GRD supported</td></tr>
+<tr><td>SRP Batcher</td><td>On</td><td>On</td><td>On</td><td>leave enabled</td></tr>
+<tr><td>GPU Resident Drawer</td><td>InstancedDrawing</td><td>Disabled</td><td>InstancedDrawing</td><td>PC first test enable</td></tr>
+<tr><td>GPU occlusion culling</td><td>Off</td><td>Off</td><td>Off</td><td>don&#x27;t enable blindly</td></tr>
+<tr><td>Light Probe System</td><td>Legacy</td><td>Legacy</td><td>APV</td><td>choose only after shader/bake/device test</td></tr>
+<tr><td>Main shadows</td><td>On</td><td>On</td><td>On</td><td>keep depth/readability</td></tr>
+<tr><td>Shadow Distance</td><td>160</td><td>50</td><td>120</td><td>use shortest safe camera coverage</td></tr>
+<tr><td>Main Shadow Atlas</td><td>512</td><td>2048</td><td>2048</td><td>PC already 2048; not a main saving</td></tr>
+<tr><td>Cascades</td><td>1</td><td>4</td><td>2</td><td>PC candidate 2; mobile 1 already</td></tr>
+<tr><td>Soft shadows</td><td>Off</td><td>On High</td><td>On High</td><td>test lower on mobile</td></tr>
+<tr><td>Additional lights / limit</td><td>2</td><td>4</td><td>8</td><td>not a required increase</td></tr>
+<tr><td>Additional shadow support</td><td>Off</td><td>On</td><td>On, actual local casters0</td><td>disable on nonessential lights</td></tr>
+<tr><td>LOD bias (Quality)</td><td>1</td><td>2</td><td>2.5</td><td>don&#x27;t raise blindly</td></tr>
+<tr><td>SSAO</td><td>No feature</td><td>Full resolution</td><td>Half resolution</td><td>PC downsample; mobile not needed by default</td></tr>
+<tr><td>Texture mipmap streaming</td><td>Off</td><td>Off</td><td>Off</td><td>memory test separately</td></tr>
+<tr><td>VSync</td><td>0</td><td>0</td><td>0, profiling uncapped</td><td>release cap separately</td></tr>
+</tbody></table></div>
+<p>Files: <code>Assets/Settings/Mobile_RPAsset.asset</code>, <code>Mobile_Renderer.asset</code>, <code>PC_RPAsset.asset</code>, <code>PC_Renderer.asset</code>, <code>Custom_Mobile_RPAssett.asset</code>; <code>ProjectSettings/QualitySettings.asset</code>, <code>GraphicsSettings.asset</code>. Final assets under <code>Assets/_Game/LightingExperiments/AuthoredCourse/SceneOptimizations/</code>: P02_PC_RPAsset_TwoCascades_Authored.asset, P03_PC_RPAsset_TwoCascades_2048Atlas_Authored.asset, P04_PC_RPAsset_HalfResolutionSSAO_Authored.asset + P04_PC_Renderer_HalfResolutionSSAO_Authored.asset, P07_PC_RPAsset_MSAA2_Authored.asset. Assigned through AuthoredCourseRuntimeQualityOverride on AuthoredCourseDevStartController in prototype only. Current main PC already has 2048, no MSAA, shorter shadows; the experimental predecessor 120/4096/4/4x is different.</p>
+<h3>Step 1 — GPU Resident Drawer (GRD)</h3>
+<p>Select target RP asset &gt; Rendering &gt; GPU Resident Drawer &gt; Instanced Drawing. Verify Renderer uses Forward+, SRP Batcher enabled, and compatible shader variants. Check actual GRD enabled in live Unity and Frame Debugger/Rendering Debugger. Avoid per-instance materials via renderer.material, unique materials and unnecessary material property overrides; compatibility depends on shader, renderer and API, not every object joins. Test with and without and compare. Main Mobile already serialized on; main PC off. Prototype P07 on. GPU occlusion off kept; do not assume enabling occlusion helps dense moving foliage.</p>
+<p>[EDITOR-DRAWS] Same frozen Spring camera On 540 draws/242 SetPass, Off1264/492, restored540/242 (57.3% fewer draws, 50.8% fewer SetPass). Fall On488/211, Off1106/444, restored488/211 (55.9%, 52.5%). Tris comparable, not identical. Not a 57% GPU-ms reduction. This is a very high priority for actual PC quality if currently off; diagnose CPU submission and material incompatibility.</p>
+<figure><a href="Images/06_GRD_Comparison.jpg"><img loading="lazy" src="Images/06_GRD_Comparison.jpg" alt="Native GRD on-off-on comparison"></a><figcaption>Native GRD on-off-on comparison</figcaption></figure>
+<h3>Step 2 — Main shadows</h3>
+<p>Select RP &gt; Lighting &gt; Shadows. Keep directional shadows; tune Distance first based on near/mid/far camera (far clip200, follow8–10, jumps). Compare PC four cascades to two (split .25); shadow distance50 in current main PC is already shorter than test120. Do not raise simply for speed. Mobile160 with 512/one cascade may be too long/soft-detail trade; test 80/100/120, not blindly assume better. Atlas 4096→2048 is a 75% reduction in shadow atlas texel count, <strong>not</strong> 75% GPU or total memory savings. Current main PC already 2048, Mobile512. Two cascades reduces shadow partitions and repeated caster submissions; keep high visible detail. Bias test PC depth .1/normal .5, mobile depth1/normal1; inspect acne and detached shadows. Keep soft shadows only where needed. Don&#x27;t remove all canopy shadows.</p>
+<figure><a href="Images/07_Cascades.jpg"><img loading="lazy" src="Images/07_Cascades.jpg" alt="4 vs 2 cascades historical test"></a><figcaption>4 vs 2 cascades historical test</figcaption></figure>
+<figure><a href="Images/08_Atlas.jpg"><img loading="lazy" src="Images/08_Atlas.jpg" alt="Shadow atlas historical screenshots"></a><figcaption>Shadow atlas historical screenshots</figcaption></figure>
+<p>[PLAYER-MS historical Nov10 PC scene, RTX3060 DX12 1080p baseline GPU7.5745ms, independent one-at-a-time]:</p>
+<ul>
+<li>Distance120→80: 7.0687ms, saving .5058ms (6.7%). 120→40: 6.1379, saving1.4366ms (19.0%).</li>
+<li>Cascades4→2: 5.8051, saving1.7694ms (23.4%).</li>
+<li>Atlas4096→2048: 5.8368, saving1.7377ms (22.9%); 1024: 5.0975, saving2.477ms (32.7%) but rejected visual loss.</li>
+<li>Sun shadows Off: 3.3966, saving4.1779ms (55.2%); rejected scene depth loss.</li>
+</ul>
+<p>Each uses original high-cost baseline, not current main, not additive. P02 actual authored Spring 512→420 draws, 0.445% significant pixels; Fall ~465→390; LateSwamp ~470→355. P03 2048 Spring .61133% pixels vs4096; 1024 3.4058%, rejected. No individually measured current P07 GPU-ms delta for these exact same scene changes.</p>
+<h3>Step 3 — SSAO</h3>
+<p>Select <strong>Renderer Data</strong>, not Volume Profile. PC_Renderer &gt; Renderer Features &gt; Screen Space Ambient Occlusion. Test setting: Active; Blue Noise; Source Depth Normals; Downsample On (half); After Opaque Off; sample Medium 8, blur High bilateral, intensity .4, direct lighting strength .25, radius .3, falloff100. This is a renderer feature, not a Volume. Main PC full-resolution same core settings; Mobile no SSAO. Keep DepthNormals compatibility on custom shader. Half width and height = approximately quarter pixel work for affected AO textures, but depth normals, full-screen upsample and other passes remain. Do not promise 4x faster frame.</p>
+<figure><a href="Images/09_SSAO.jpg"><img loading="lazy" src="Images/09_SSAO.jpg" alt="Full vs half SSAO"></a><figcaption>Full vs half SSAO</figcaption></figure>
+<p>[VISUAL] Spring .041897%, Fall .035310%, LateSwamp .008169% significant RGB change. Draws essentially same. Low4 samples and Gaussian blur also tried; kept 8/high. Historical [PLAYER-MS] full SSAO Off saved2.5436ms (7.5745→5.0309), not the half-resolution savings. Exact half-resolution GPU ms not isolated. Test main PC full→half, then Low only if movement remains clean; Mobile no feature already.</p>
+<h3>Step 4 — AA, HDR, texture copies</h3>
+<p>URP asset MSAA controls geometry multisampling; camera Universal Additional Camera Data &gt; Anti-aliasing FXAA (post) is separate. Test 4x→2x with high FXAA, retained edges. 1x/Off trial not selected. Historical GPU 4→2 saved .2017ms (2.7%); 4→Off .3963ms (5.2%). Main already Off; adding 2x may cost rather than save. Compare high-frequency grass, motion shimmer. HDR Off saved only .0123ms (.2%) in old test; keep artistic bloom range for PC, profile mobile. 4x to2x reduces sample storage for MSAA attachments, not all GPU costs.</p>
+<figure><a href="Images/12_AA.jpg"><img loading="lazy" src="Images/12_AA.jpg" alt="4x vs2x MSAA"></a><figcaption>4x vs2x MSAA</figcaption></figure>
+<p>Depth texture and opaque texture: don&#x27;t disable in a project whose soft particles, water, volumetric depth and SSAO need them; inspect actual camera overrides. Main camera requires depth On, opaque Use Pipeline Settings; Mobile URP asset flags don&#x27;t tell whole story. Test independently only with screenshots. Render scale .8 reduces pixel count to64% of native (theory), but changes clarity and is not a native1080p optimization. Only evaluate separate device preset. LOD bias1.5 historical7.425 vs7.5745 saves .1495ms (2%); current test keeps2.5 for look. No blanket asset texture limit change was adopted.</p>
+<h3>Step 5 — Combined and validation</h3>
+<p>P08 matched same authored geometry and camera, original experimental quality vs P07/P05: Spring514→421 draws, Fall464→388, LateSwamp469→355 (18.1%,16.4%,24.3%). These are Editor submissions, not FPS or main-vs-test. Significant screenshot differences2.99/1.20/1.39%. Save separate preset with named asset, keep old preset for rollback. Reopen and Play-test actual pipeline. See chapter07 for final real standalone numbers and historical delta ledger.</p></section><section id="03_lighting_and_apv"><h2>03 — Lighting, static GI and Adaptive Probe Volumes</h2>
+<p><a href="#readme">Back to handbook</a></p>
+<h3>Goal: build atmosphere from light, not from expensive clutter</h3>
+<p>The selected look uses one warm side-lit sun, authored material hues, baked indirect light for stable receivers, a carefully placed ray-marched shaft and local grading. We did not simply turn everything static or add more realtime lights. APV is a lighting-quality system with memory and runtime sampling cost, not an automatic FPS optimization.</p>
+<figure><a href="Images/01_Final_Spring.jpg"><img loading="lazy" src="Images/01_Final_Spring.jpg" alt="Final Spring player capture"></a><figcaption>Final Spring player capture</figcaption></figure>
+<h3>Step 1 — Establish a reliable directional light</h3>
+<p>Main WIP scenes serialize an unshadowed realtime Directional Light (intensity1.3) and the Other prefab&#x27;s mixed directional (intensity2, warm RGB1/.799/.429, shadow strength.35, original rotation90/0/0). Check actual active lights in Play, not simply serialized records.</p>
+<ol>
+<li>Open your new level; establish one main sun. Assign it as Sun Source in Window &gt; Rendering &gt; Lighting &gt; Environment if appropriate for the sky setup. Avoid redundant directionals. In the prototype, the original secondary sun was inactive; the retained mixed sun has Euler approximately (77.65,90,90), intensity2, color(1,.7986,.4292), soft shadows, strength.35, bounce1. These are the selected art values, not universal constants.</li>
+<li>Start with the sun angle. View an actual jump, launch and landing camera. Change direction to make trunks/canopies cast readable cross-route shadows while keeping the next platform visible.</li>
+<li>Verify neutral rocks, frog, mushroom caps, ground and water are still readable. Keep baked and direct light direction consistent; changing direction after bake does not update stored indirect lighting.</li>
+<li>Avoid filling every dark region with realtime point lights. If a local accent light is necessary, start shadowless and bounded. In our tests a cool fill changed &lt;0.3% of pixels, and the later green fill only .0103%; neither justified a new light. No added green realtime fill or flat green ambient was retained.</li>
+<li>Retain valuable trunk/canopy shadows. Main sun OFF historical player saved4.18ms but destroyed the desired depth. Selective small caster reductions are in chapter05.</li>
+</ol>
+<p>The same frozen final Spring view with vertical vs selected side sun changed61.20% significant pixels; we retained the selected side direction. It is not a GPU savings result. Separate current APV-off comparison changed .1308% of significant pixels at one view, not a proof APV has no value.</p>
+<h3>Step 2 — Prepare your geometry before the bake</h3>
+<p>Use a finite hand-authored level with known geometry, not a moving/instantiated static scenery source. In Hierarchy inspect MeshRenderer and Static dropdown. Enable <strong>Contribute Global Illumination</strong> only for selected truly static bake contributors. Keep static flags separate from batching, occlusion, navigation and shadows; do not select Everything indiscriminately. Set visible receivers to the appropriate Light Probes / receive GI mode. Avoid marking animated shaders/foliage as bake occluders just because the parent transform doesn&#x27;t move.</p>
+<div class="tablewrap"><table><thead><tr><th>Object</th><th>Contribute GI?</th><th>Realtime shadow?</th><th>Why</th></tr></thead><tbody>
+<tr><td>Large fixed rocks / ground / logs</td><td>Selected representative meshes</td><td>Keep where grounded</td><td>Stable geometry occludes and bounces light</td></tr>
+<tr><td>Tree trunks</td><td>Bark-only bake proxy if combined mesh</td><td>Visible source trunk/canopy retained</td><td>Wind-animated leaves should not become permanent baked shadows</td></tr>
+<tr><td>Grass, flowers, vines, leaves</td><td>No by default</td><td>Small grass/flower off; valuable canopy on</td><td>Animated cutouts / thin surfaces / high bake cost</td></tr>
+<tr><td>Water, lily/lotus, moving mushrooms, coin, player</td><td>No</td><td>Selective; preserve leaf/cap shadows</td><td>Interactive or animated; sample APV where shader compatible</td></tr>
+<tr><td>Background decoration</td><td>Decide by visible contribution</td><td>Usually no small-detail cast</td><td>Avoid unneeded bake geometry</td></tr>
+</tbody></table></div>
+<p>Our actual audit found 269 rock/stone, 36 fallen wood, 912 tree LOD renderers and 1,144 grass/flower/etc. The old 31 GI contributors left gaps. Broad bake of 315 contributors (66 bark proxies) took277.5s and 233.392MiB disk; rejected. Accepted 111 total scene contributors (110 under AuthoredEnvironment), including 60 large rocks/logs (four per 15 sections), 23 bark-only proxies and previously valid contributors. This is not a mandate to copy a fixed number for every new level.</p>
+<h3>Step 3 — Bark-only GI proxies (combined wood/leaf mesh)</h3>
+<p>Source Aspen/Birch LOD0 often has two submeshes: bark slot0, leaves slot1. Marking whole renderer GI bakes leaf motion as stationary shadows. Build a new scene-owned mesh from bark triangles only, preserving geometry/transforms/normals/UVs and correct material. Place aligned proxy under the original tree. Mark it ContributeGI; ensure it contributes during bake; do not use it as another visible runtime object. Assign EditorOnly and an Editor Play guard, or other verified bake-only exclusion. Keep visible source tree and LODGroup unchanged; make sure bake geometry and normal scene renderer are not both contributing combined foliage. Prototype paths:</p>
+<ul>
+<li>Assets/_Game/LightingExperiments/AuthoredCourse/APVTrial/GITrunkMeshes/</li>
+<li>__APV_BarkOnly_StaticGI child objects, 23 selected.</li>
+<li>Assets/Editor/FunGuyAuthoredCourse/FunGuyAPVTrunkProxyPlayGuard.cs.</li>
+</ul>
+<p>Native check: all23 proxy MeshRenderers disabled in Editor Play; player strips EditorOnly. Test that proxies really contribute in bake and aren&#x27;t accidentally visible in runtime.</p>
+<h3>Step 4 — Set up APV on a separate PC quality preset</h3>
+<ol>
+<li>Select your URP asset &gt; Lighting &gt; Light Probe System &gt; Adaptive Probe Volumes (not Legacy). Select a compatible renderer and shaders. Main PC and Mobile currently legacy. Enable only on a tested device tier; main mobile may not have memory/bandwidth for this.</li>
+<li>Window &gt; Rendering &gt; Lighting &gt; Adaptive Probe Volumes. Create/select a Baking Set for the exact scene(s) you intend to bake. Keep scenario Default, no scenario blending unless actual day/night states need it. Set min probe spacing2m as starting recipe (not 2m uniform everywhere), simplification levels3; tune to geometry/cell budget. For longer routes tailor bounds. Final prototype uses APVTrial_SpringSingleScene_BakingSet.asset (name historical, covers full route).</li>
+<li>Add a Probe Volume. Use scene bounds/size to cover traversable paths and camera/player high jumps, not the entire infinite sky. Our volume center (5.01,62.46,1221.02), size (98.22,283.93,2606.82), covers 0–2400m route. Cell side162m; size is not intended for all other level layouts.</li>
+<li>Back up current scene, baking set, data binaries and metadata. Confirm correct scene, baking set, sunlight, static flags, shader Meta compatibility. Generate lighting/bake probe data. Do not delete or overwrite a valid existing bake until replacement passes validation.</li>
+<li>Use Lighting/Rendering Debugger APV probe/cell views. Probe visualization may need to be explicitly enabled; absence of visible debug spheres does not by itself prove no bake. Inspect bake status, active baking set, scene references and runtime loaded data. Validate neutral Lit sphere plus actual frog/ground/rock receiver. Check seams, jump apex, edges and under trunks. If leak seen, use localized adjustment volumes / geometry and re-bake only after reproducing issue; do not blindly add global fill.</li>
+<li>Check actual memory and startup in a player build. Full bake covers sample positions, not necessarily perfectly interpolated lighting. If mobile budget is too high, reduce contributor footprint/volume complexity or use different lighting strategy, not merely copy PC bake.</li>
+</ol>
+<div class="tablewrap"><table><thead><tr><th>Bake version</th><th>Contributors</th><th>Cells</th><th>Duration</th><th>Disk</th></tr></thead><tbody>
+<tr><td>Earlier APV trial</td><td>31</td><td>58</td><td>47.63s</td><td>60.596MiB</td></tr>
+<tr><td>Broad trial, rejected</td><td>315</td><td>79</td><td>277.5s</td><td>233.392MiB</td></tr>
+<tr><td>Accepted</td><td>111</td><td>72</td><td>65.3s</td><td>109.014MiB</td></tr>
+</tbody></table></div>
+<p>Accepted: 22,436 bricks; 1,435,904 declared probe slots; 5 data binaries114,309,696 bytes. Unity estimate video resource cost98.65MiB, <strong>not</strong> actual isolated VRAM usage. Against broad trial, bake took ~212s less, disk ~124MiB less. More data than old trial (+48.4MiB disk); quality/coverage improved, not free. APV loaded72/72. 405 diagnostic points across15 sections inside volume and baked cells, 404 within8m low-invalidity candidate, all within16m, max8.66m. This establishes sampled coverage, not irradiance perfection. No scenarios or streaming change needed for this PC keep-loaded route.</p>
+<h3>Step 5 — Toon shader compatibility (essential)</h3>
+<p>A source custom Toon shader can render fine yet lack a usable Meta pass for baking or a compatible forward receiver path. Test original shader in Editor and actual player, not just check a static box. We created prototype-owned wrappers using custom bake Meta passes and original Toon rendering passes; initially UsePass wrappers looked normal in Editor but two shaders unsupported in IL2CPP player. Repair directly embedded the original vendor runtime passes while preserving the existing custom Meta pass and same shader names/GUIDs. Original vendor shaders unchanged. Native repaired shader pass counts10 (Outline),9 (Vegetation), no errors; standalone 30 unique active materials,93 wrapper slots, zero unsupported. Don&#x27;t copy source wholesale without checking your current shader versions; use a separate material/shader for your new level, preserve alpha cutouts, URP depth normals, shadow caster, wind and batching compatibility.</p>
+<p>Exact paths under APVTrial/MetaPilot:</p>
+<ul>
+<li>TFF_ToonOutline_MetaUsePass.shader</li>
+<li>TFF_ToonVegetation_MetaUsePass.shader</li>
+<li>TFF_Atlas_1A_D_MetaUsePass.mat / A15_GroundAtlas1_MetaUsePass.mat / A05_SpringVegetation_MetaPilot.mat.</li>
+</ul>
+<p>Dynamic frog/lotus APV receiver experiments verified actual response with neutral sphere and moving samples; choose a compatible shader variant for moving characters, not mark them ContributeGI. APV cannot bake moving foliage accurately. After modifying any source shader, use shader support check and screenshots from a new actual player build; no unsupported/magenta material allowed.</p>
+<p>Sources: FUNGUY_AUTHORED_COURSE_STATIC_GI_APV_REBAKE_AND_G01_BASELINE_20261113.md; PHASE8 A05/A11/A12 reports; SHAFT_APV_BATCH_20261129; PHASE13_SHADER_REPAIR_20261130; FINAL_STRESS_AND_CLOSEOUT_20261201.</p></section><section id="04_postprocessing_materials_atmosphere"><h2>04 — Post-processing, materials, water, fog and shafts</h2>
+<p><a href="#readme">Back to handbook</a></p>
+<h3>1. Global Volume and actual runtime profile</h3>
+<p>Current main uses Other.prefab &gt; Post-Processing Volume and PostProcessingPlatformController.cs. Global weight .436, priority0. Inspect assigned mobile/PC/default references; desktop selects PC_PP_Profile even if Quality uses Mobile URP. Paths: <code>Assets/Toon Fantasy Nature/Post Processing/Used profiles/PC_PP_Profile.asset</code> and <code>Mobile_PP_Profile.asset</code>. The raw serialized current-main profiles are below. Values after Volume interpolation/defaults may differ. Use active Game Camera Rendering Debugger or native VolumeManager stack to inspect effective values; a selected profile in Edit Mode is not proof that it is active. The PC test retained the original global beauty baseline and added local overrides, rather than recolor all levels.</p>
+<div class="tablewrap"><table><thead><tr><th>Override</th><th>Main PC raw</th><th>Main Mobile raw</th><th>Selected test effective / action</th></tr></thead><tbody>
+<tr><td>Bloom intensity</td><td>1.35</td><td>.85</td><td>.786 Spring/Fall; .72 Swamp</td></tr>
+<tr><td>Bloom threshold</td><td>.85</td><td>.625</td><td>.3847 Spring/Fall; .46 Swamp</td></tr>
+<tr><td>Bloom scatter</td><td>1</td><td>.6</td><td>.718 in sampled final stack</td></tr>
+<tr><td>Bloom downscale</td><td>Half</td><td>Half</td><td>Quarter</td></tr>
+<tr><td>Bloom max iterations</td><td>6</td><td>6</td><td>6 retained</td></tr>
+<tr><td>High quality filtering</td><td>Off</td><td>not overridden</td><td>Keep off unless clearly needed</td></tr>
+<tr><td>Color Lookup</td><td>Day LUT contribution1</td><td>same</td><td>Keep global TFF_LUT_Day_1 baseline</td></tr>
+<tr><td>Vignette</td><td>.385, smoothness .2</td><td>same</td><td>Retained effective .385/.2</td></tr>
+<tr><td>Tonemapping</td><td>None</td><td>None</td><td>None</td></tr>
+<tr><td>Chromatic aberration</td><td>.1</td><td>.1</td><td>Original retained</td></tr>
+<tr><td>Color adjustments</td><td>Exposure0, contrast0, sat0, hue0</td><td>same</td><td>Local biome values below</td></tr>
+<tr><td>White balance</td><td>0/0</td><td>0/0</td><td>Local biome values below</td></tr>
+<tr><td>Depth of field</td><td>None</td><td>not in raw mobile</td><td>Off</td></tr>
+<tr><td>Motion blur</td><td>Intensity0</td><td>not in raw mobile</td><td>Off</td></tr>
+<tr><td>Film grain</td><td>Intensity0</td><td>not in raw mobile</td><td>Off</td></tr>
+<tr><td>Panini / lens distortion / screen flare</td><td>Zero effective intensity/distance</td><td>same</td><td>Retain inactive effect</td></tr>
+<tr><td>ShadowsMidtonesHighlights / ChannelMixer / LiftGammaGain / SplitToning</td><td>Neutral</td><td>Neutral</td><td>Do not stack redundant grading</td></tr>
+<tr><td>ProbeVolumesOptions</td><td>Bias .05/.1, noise .1, leak reduction2</td><td>same</td><td>APV only relevant when enabled</td></tr>
+</tbody></table></div>
+<p>Use actual Volume override toggles. An active component with zero intensity may not execute a pass; don&#x27;t claim deleting neutral components saves GPU. Use Rendering Debugger and Frame Debugger. If the game looks different on mobile and PC, first check HDR, shader, URP and runtime-selected profiles.</p>
+<h3>2. Bloom and tone mapping — retain the look at lower resolution</h3>
+<p>Select a Volume Profile (create copy in your level-specific folder), Bloom &gt; Downscale &gt; Quarter. In test, this is an isolated global Volume P05_BloomQuarter_Authored on the dev controller, priority110, weight1, only the downscale parameter overridden. Thus biome blending and original threshold/intensity preserved. Quarter width/height instead of Half: one quarter as many pixels for first bloom level (theory; total frame not four times faster). Downscale changes are render-target/filter cost, whereas changing intensity/threshold changes image, not guaranteed processing cost.</p>
+<figure><a href="Images/10_Bloom.jpg"><img loading="lazy" src="Images/10_Bloom.jpg" alt="Half and Quarter bloom actual view"></a><figcaption>Half and Quarter bloom actual view</figcaption></figure>
+<p>P05 [VISUAL] quarter Bloom significant pixel changes Spring1.661%, Fall1.090%, Late Swamp.982%; selected. Spring intensity x.8 tested and rejected as unnecessary; threshold +.15 changes38.103% of pixels and alters desired glow, rejected. Neutral tonemap changed34.221%, ACES99.994%, darker water/foreground and color changes, rejected. Keep None in this specific stylized game; ACES is not generally bad. No isolated measured GPU-ms for quarter Bloom; quantify in new level with actual same-camera A/B.</p>
+<figure><a href="Images/11_Tonemap.jpg"><img loading="lazy" src="Images/11_Tonemap.jpg" alt="None vs rejected ACES"></a><figcaption>None vs rejected ACES</figcaption></figure>
+<h3>3. Local grade volumes for distinct biomes</h3>
+<ol>
+<li>Create empty grade parent. Add Volume, mode Local; BoxCollider (isTrigger as appropriate for local bounds; exclude from gameplay collision), layer included in actual camera Volume Layer Mask (prototype Default). Create profile per biome; override only Color Adjustments and White Balance and intended Bloom values.</li>
+<li>Extend volumes laterally and vertically enough to cover any reachable jump. Test camera/trigger behavior: actual Game Camera Volume Trigger = player&#x27;s CameraFollowTarget in prototype. Use a stable follow target so FOV/camera movement doesn&#x27;t abruptly pump grades; verify before/after jumps.</li>
+<li>Priority higher than global; blend distance55m, weight1. Prototype X −100..100, Y −98..122, Z intervals below. Scale to your levels, not universal length. Choose intentional priority hierarchy when boxes overlap. Local Volume grading is not additional realtime lights or local APV scenario.</li>
+</ol>
+<div class="tablewrap"><table><thead><tr><th>Biome</th><th>Priority</th><th>Exposure</th><th>Contrast</th><th>Saturation</th><th>Temperature</th><th>Tint</th><th>Bloom intensity / threshold</th></tr></thead><tbody>
+<tr><td>Spring</td><td>10</td><td>+.04</td><td>+2</td><td>+5</td><td>+3</td><td>-1</td><td>.786 / .3847 (global baseline)</td></tr>
+<tr><td>Swamp</td><td>8</td><td>-.045</td><td>+2.5</td><td>-3</td><td>-3</td><td>-1</td><td>.72 / .46</td></tr>
+<tr><td>Fall</td><td>9</td><td>+.015</td><td>+3</td><td>-2</td><td>+5</td><td>+1</td><td>.786 / .3847</td></tr>
+</tbody></table></div>
+<p>Test profiles <code>Assets/_Game/LightingExperiments/AuthoredCourse/Profiles/V04_Spring_LocalGrade.asset</code>, V05_Swamp_LocalGrade.asset, V06_Fall_LocalGrade.asset. Route Swamp0–480, Spring480–1120, Fall1120–1600, Spring connector1600–1760, Swamp1760–2240, Spring finale2240–2400. Each local Volume weight1, blend55m. Keep sky, LUT, shadows and underlying materials consistent. Sample grades every few meters and at jump heights. Our 3,603 sample sweep Z0–2400 step2 at Y0/12/40 had zero same-Z height change for tested grade fields. Actual moving boundary QA still needed for a different level.</p>
+<figure><a href="Images/16_Biome_Transition.jpg"><img loading="lazy" src="Images/16_Biome_Transition.jpg" alt="Before and after Spring boundary at separate READY views (not exact pixel A/B)"></a><figcaption>Before and after Spring boundary at separate READY views (not exact pixel A/B)</figcaption></figure>
+<h3>4. Material look — make vegetation, ground and water work together</h3>
+<p>Duplicate materials/textures into your new level-specific art folder. Keep original shared atlas/material unchanged; don&#x27;t use one per object, reuse a small number for the biome. In prefab or selected scene instances, replace only the correct material slot. Preserve original shader keywords/texture alpha/cutout, wind, normal map and shadow behavior; verify batching.</p>
+<p><strong>Vegetation atlas (D07):</strong> create recolored copy of source 2048×2048 atlas, preserve alpha and non-green accents/trunks. Actual Spring_Vegetation_Atlas_EmeraldGold.png in Textures; imported DXT5, sRGB, Repeat, no mipmaps matching then-source class (not a blanket recommendation; test mipmaps for shimmer/distance). Material Materials/TFF_Atlas_Vegetation_SpringTrial.mat uses _TextureSample copy, original _TextureRamp TFF_Toon_Ramp_1B. Applied 347 slots across Spring segments4–6. Ramp-only tint was negligible; atlas recolor visibly richer emerald shade and warm leaf tips. 32.11% pixels &gt;=8/255 in historical comparison; not performance savings.</p>
+<p><strong>Matte grass/moss (D08):</strong> TFF_Grass_Patch_SpringTrial.mat applied96 slots in segments5–6. _Color1(.405,.535,.335), _Color2(.160,.292,.162), _Color1Level .38, Highlights0. Keep original toon/wind and cutout. No stone/rock specular rewrite.</p>
+<p><strong>River (D08):</strong> TFF_Water_SpringTrial.mat applied2 Spring slots. Deep(.095,.260,.300), shallow(.180,.530,.600); Fresnel .60→.46, reflection opacity1→.82, toon reflection scale5→7, cutoff.40→.46, foam hardness.123→.23, foam opacity1→.83. Preserve waves, colliders and tags. Opacity .55, opacity depth17, shallow depth4. Existing main material path Assets/_Game/Material/Water/TFF_Water_01A 1x2.mat. Shader Toon/TFF_ToonWater, transparent queue3000. General water opacity .55→.65 test changed11.39% significant pixels and rejected. A reduction in opacity doesn&#x27;t automatically reduce transparent overdraw; geometry coverage, shader complexity and layers matter. D08 combined grass/water visual change39.09% significant pixels.</p>
+<figure><a href="Images/03_Final_Swamp.jpg"><img loading="lazy" src="Images/03_Final_Swamp.jpg" alt="Final Swamp actual 1080p"></a><figcaption>Final Swamp actual 1080p</figcaption></figure>
+<figure><a href="Images/02_Final_Fall.jpg"><img loading="lazy" src="Images/02_Final_Fall.jpg" alt="Final Fall actual 1080p"></a><figcaption>Final Fall actual 1080p</figcaption></figure>
+<h3>5. Atmosphere and fog</h3>
+<p>Prototype built-in RenderSettings.fog disabled. Existing large transparent Fog MeshRenderer uses SimpleFog URP Particles/Unlit queue2999, RGBA(.522,.765,.816,.7843137), soft particle fade30/100, follow TransformMimic offset(0,200,250). It covers a lot of the screen; inspect transparent pass and depth. Reducing global alpha20% changed10.713% significant pixels but no proven GPU saving. Raising follow offset8 had negligible effect, rejected. Keep overall haze, reveal important landmark.</p>
+<p>Finale-only fade: on existing Fog mesh add a small scene-local progress-based fade, driven by player&#x27;s world Z (not time); smoothstep multiplier from1→.65 between Z2240 and Z2280. Script AuthoredCourseFinaleFogFade.cs under Scripts, MaterialPropertyBlock sets _BaseColor alpha (.5098039 final) without modifying shared material. When player returns earlier or script disabled restore original. Ensure one owner of MPB. Test reset, reverse/teleport and approach. Our chosen .65 made terminal doorway more visible, preserves haze; no GPU-ms claim.</p>
+<figure><a href="Images/13_Finale_Fog.jpg"><img loading="lazy" src="Images/13_Finale_Fog.jpg" alt="Finale visibility exact camera test"></a><figcaption>Finale visibility exact camera test</figcaption></figure>
+<h3>6. Volumetric shafts: place one intentional reveal</h3>
+<p>Create a bounded mesh volume with appropriate raymarch/depth-aware shader, transparent sorting, depth support; don&#x27;t use a fullscreen effect for every biome. Existing Spring shaft <code>SpringVolumetricShaft_Z821</code>, pos(-1,17.5,821), scale(16,34,22), Z rotation12.35, material Materials/VolumetricSunShaft_SpringTrial.mat, warm tint(1,.87,.66), intensity.8, density.064, edgeFade.35, scatter.31, range60, queue2990. Three separate lightweight decorative additive side beams Z834/863/900 queue3025; not raymarch volume copies. Test foreground trunks occlude shafts, landing pads readable, sky/river don&#x27;t look detached. Keep volume away from camera if artistic; test high occupancy and overlapping views. AuthoredCourseShaftQuality component exposes Off (disable renderer), Low8 samples, Medium16 default via MPB; no duplicate material. Off affects raymarched shaft only, decorative beams remain. Low vs Medium selected static image changed3.46% significant pixels; Off37.24%.</p>
+<figure><a href="Images/15_Shaft_Quality.jpg"><img loading="lazy" src="Images/15_Shaft_Quality.jpg" alt="Actual shaft quality A/B"></a><figcaption>Actual shaft quality A/B</figcaption></figure>
+<p>[PLAYER-MS] Corrected ordinary runs measured Medium-Off .26–.45ms; Low saves .18–.20ms. Final stress same high-occupancy camera One4.808, Two5.638, Three6.416, Off4.095 GPU median; bracketed one-off .776ms. P95 6.824/7.889/8.763 for1/2/3. No linear extrapolation. Added Fall and LateSwamp candidate shafts at different poses changed 0/0.025/0/4.266% significant pixels; no meaningful landing improvement. Reject extra volumes. Three coincident shafts washed foreground.</p>
+<figure><a href="Images/14_Shafts.jpg"><img loading="lazy" src="Images/14_Shafts.jpg" alt="Actual zero/one/two/three shaft standalone screenshots"></a><figcaption>Actual zero/one/two/three shaft standalone screenshots</figcaption></figure>
+<p><strong>For new levels:</strong> author one focal reveal per meaningful region, not one per block. Use cheaper stylized additive beam if it meets art goal, verify occlusion and blending; never claim no cost. Benchmark real camera, keep the current sample settings only if suitable for target hardware. Sources: Phase6 D04–D09, Phase7 S01–S12, Phase9 V01–V08, Phase11 P05–P09, Phase12 X01–X06, final stress report.</p></section><section id="05_geometry_prefabs_assets"><h2>05 — Geometry, prefabs and assets</h2>
+<p><a href="#readme">Back to handbook</a></p>
+<h3>Principle: preserve geometry that makes the course readable, remove invisible work</h3>
+<p>The biggest geometry win was <strong>submission/shadow work</strong> without removing visible scenery. Don&#x27;t optimize by blindly decimating every tree. Use exact gameplay camera, static and real movement, and isolate each change.</p>
+<h3>Step 1 — classify shadow casters</h3>
+<p>In Hierarchy filter MeshRenderer, select relevant objects with same prefab/material/mesh (within your level root). Mesh Renderer &gt; Lighting &gt; Cast Shadows = Off for validated tiny decorative objects. Keep Receive Shadows where needed. This controls the ShadowCaster pass; visible mesh and collision are unchanged. Do not use SetActive(false) for a shadow-only trial. Confirm changes on the actual renderer of every LOD (not just LOD0), preserve other unrelated flags, prefab overrides and materials. Save scene overrides if only one level differs; use a new prefab variant for approved reusable changes.</p>
+<div class="tablewrap"><table><thead><tr><th>Group</th><th>Saved change</th><th>Editor evidence</th><th>Visual evidence</th></tr></thead><tbody>
+<tr><td>Grass</td><td>364 scene overrides; 580 active grass, 0 cast after</td><td>BeforeSpring596→550, Spring612→564, Fall571→526, LateSwamp511→508</td><td>.2389/.3781/0/0% significant</td></tr>
+<tr><td>Coin bundle</td><td>All4 renderers per bundle Off; typical8 bundles/32 renderers</td><td>29–30 fewer draws across4 poses</td><td>≤.0263%, restored identical</td></tr>
+<tr><td>Lotus flowers</td><td>77 scene overrides; 91 flowers0 cast, 82 leaf casters kept</td><td>Spring530→524, Fall487→481</td><td>no significant change at sampled views</td></tr>
+<tr><td>Mushroom stems</td><td>Stem Off; cap On, all other components retained</td><td>Spring531→515, Fall481→463, LateSwamp470→470</td><td>modest; keep landing grounding</td></tr>
+</tbody></table></div>
+<p>Numbers are <strong>Editor draw submissions</strong>, not actual GPU time or additive savings. Some settings already differ in main. Inspect current prefab first. Main WIP levels have no scene-local m_CastShadows overrides; some source direct MeshRenderers already Off, nested renderer settings require expanded audit. Apply only if caster is active/needed.</p>
+<figure><a href="Images/05_Grass_Comparison.jpg"><img loading="lazy" src="Images/05_Grass_Comparison.jpg" alt="Actual grass A/B"></a><figcaption>Actual grass A/B</figcaption></figure>
+<h4>Apply to spawned objects</h4>
+<p>Original grid profile <code>Assets/_Game/Funguy.MushroomRunner/ScriptableObjects/Config/Generation/GridCourseGenerationProfile.asset</code> and GridCourseStreamer prefab. Test created in SceneOptimizations:</p>
+<ul>
+<li>CoinBundle_NoCastShadows_Authored.prefab</li>
+<li>MushroomLauncher_StemNoCastShadows_Authored.prefab</li>
+<li>ChillingMushroom_StemNoCastShadows_Authored.prefab</li>
+<li>HolyMushroom_StemNoCastShadows_Authored.prefab</li>
+<li>GridCourseGenerationProfile_AuthoredOptimized.asset.</li>
+</ul>
+<p>New profile references variants; no runtime scanner. Clone your current profile (not ours from older movement design), keep spawning chances, surface tags, difficulty and pool settings; change only prefab references. For mushrooms retain cap caster, collider, launcher, animation. Verify pooled objects reset correctly, material/mesh references remain shared, no physics change.</p>
+<h3>Step 2 — LOD and distance culling</h3>
+<p>Use actual camera envelope: 70–90° vertical FOV in prototype, far200, following player8–10m behind, speed up to ~55–60m/s in controlled tests; actual high staged finale peakY66.8 not universal maximum. Main level cameras serialized FOV85.93/far200. New movement balance may differ.</p>
+<ul>
+<li>Near0–35m: full silhouette and mechanics; prioritize pads, landing surfaces, collision, close trunks.</li>
+<li>Mid35–80m: silhouette and useful shadows; keep recognizable tree shapes.</li>
+<li>Far80–160m: prefer genuine simpler meshes; carefully consider distant proxies only if visual/parallax safe.</li>
+<li>160–200m: inspect actual camera frustum, high jump, wide FOV. Culling distance changes must not expose voids or pop geometry.</li>
+</ul>
+<p>Use LODGroup thresholds (screen-relative), inspect actual transitions, crossfade can render two LODs temporarily. Avoid forcing lowest LOD based only on distance. Forced Aspen last LOD at30–180m saved57 draws/~350k submitted triangles but changed20.14% pixels, ugly mid-canopies. 80–220m saved ~244k tris but more SetPass; 120–220m drew more with modest visual change. All rejected. Aggressive far impostor/proxy trials rejected for silhouette/placement/cost risk. Crossfade/reachability and GRD validated but no blanket LOD override approved. Camera sweep cannot prove natural maximum-speed handoff. Don&#x27;t remove far collision merely because rendering is far; gameplay may reach it next. Use physics layer/filter and grid queries; only simplify colliders with interaction tests.</p>
+<h3>Step 3 — Materials, batching and import</h3>
+<p>Keep shared mesh/material assets for repeated trees/grass, SRP Batcher and GRD compatible; don&#x27;t use renderer.material per copy (creates runtime instances) or one new material per block. Material variants only for useful visual groups, preserve shader keywords. Texture atlases reduce material variety; alpha-cutout grass can still cost large overdraw. Prefer tightly fitted geometry, reasonable grass density and UV packing; inspect Scene View overdraw and actual render pass. Transparent water/fog layers cost screen coverage, not triangle count alone. GRD On/Off/On benchmark documented chapter02. GPU Resident Drawer isn&#x27;t a promise all renderers batch; validate real camera culler groups. Texture import: choose platform-specific Max Size and appropriate compression, enable mipmaps for distant surfaces where acceptable, test shimmer/memory; global texture mip limit is separate from per-texture import overrides. Our Spring atlas copy preserved 2K/no mipmaps/DXT5 because source class; we did <strong>not</strong> adopt a global texture reduction, arbitrary mesh compression or texture streaming. Model import: keep needed normals/tangents, collider complexity, skin weights, animation bounds; optimize only after matching actual quality and target hardware. Never disable Read/Write for mesh that a runtime script needs; test memory impact separately.</p>
+<h3>Step 4 — VFX, particles, scripts and pooling</h3>
+<p>Foliage wind was already shader-driven (~2,051 renderer slots) rather than thousands of scripts; preserve. Particle Systems under actual Spring/Fall/Swamp had18/12/8 active systems, none AlwaysSimulate (Automatic/PauseAndCatchup). Do not force all particle culling if essential gameplay VFX and camera transition need them. Use ParticleSystem culling mode as appropriate, bound screen occupancy and emission; avoid stacking fog/particles in same pixels. Main source has per-coin CoinMagnet LateUpdate and CoinIdleAnimation DOTween. Offscreen tween pause experiment was rejected and source restored, because simple fix didn&#x27;t prevent actual offscreen updates. If CPU Profiler identifies this cost, design central camera-specific CullingGroup/proximity manager and verify pool reuse/attraction; no arbitrary disable or per-frame global searches. Existing mushroom/coin pooling retained. Frame Debugger actual historical Spring 249 events: opaque147, directional shadows27, depth/normals18, transparency9, bloom16, SSAO5, UI19, other8. Event count != milliseconds. Use this as a pass checklist, not a ranked timing profile.</p>
+<h3>Step 5 — don&#x27;t decorate to fill a budget</h3>
+<p>Four extra decoration pilots changed only .0215–.0899% significant pixels and added submissions. Rejected. Existing landscape remains. If you add a landmark in a new level, define what it contributes to orientation/interaction; keep near-route clarity and distant silhouette. Approve based on paired actual GPU timing and visible contribution, not simply estimated spare ms. No new overlapping shaft placement.</p>
+<p>Sources: Phase10 G02, G03/G07, G04, G06, G08, G09/G10, G11; scene optimizations applied Nov15; Phase12 section sheet.</p></section><section id="06_level_authoring_and_generation"><h2>06 — Level authoring and generation</h2>
+<p><a href="#readme">Back to handbook</a></p>
+<h3>1. Distinguish authored scenery from dynamic gameplay grid</h3>
+<p>Original finite gameplay uses BlockSpawner sequential environment geometry and GridCourseStreamer generated mushrooms/coins. For finite hand-authored levels, design one <strong>environment owner</strong>. Current main WIP Level_1/Level_2 already have static/root placements and enabled streaming. This is the first runtime check to perform (chapter01). Main BlockSpawner uses blocksParent, blockSequence, preSpawnCount6, spawnAheadDistance200, despawnBehind20, initialSpawnZ0. Level_2 contains two placements at each of Z0/160/320/480/640, not proven concurrently active. The existing coordinator calls reset then ensure environment exists before grid probes. A new level must not create a second copy of preplaced environment.</p>
+<h4>How we implemented the prototype</h4>
+<ul>
+<li>Created separate scene <code>Assets/_Game/Scenes/MushroomRunnerAuthoredCoursePrototype.unity</code>, kept original finite/infinite gameplay intact. Created manifest <code>MushroomRunnerAuthoredCourseManifest.json</code> for 15 fixed placements of 160m. Parent AuthoredEnvironment, exactly15 direct children.</li>
+<li>Added <code>Assets/_Game/Scripts/Blocks/AuthoredFixedEnvironmentProvider.cs</code> and opt-in bridge in BlockSpawner.cs. The provider only recognized exact isolated authored scene and uses authored bounds for existing spawner contract. Reset does not destroy/recreate fixed environment; runtime dynamically generated blocks =0. Original procedural scenes use existing behavior when no provider. Do not import previous scripts blindly; reimplement equivalent interface based on current RunFlowCoordinator code and current movement/level system.</li>
+<li>Run flow still initializes grid after environment available. Generated mushrooms/coins remain pooled (GridCourseStreamer generation profile visibleGridCount48, cell dimensions width10 height5 length5); finite maximumDistance grid2260, end prefab10 cells after end, environment spawner cap2360, authored geometry0..2400. These caps are deliberately distinct. New level length/launcher/finale should have explicit appropriate values; don&#x27;t copy 2260/2360/2400 blindly.</li>
+<li>Developer starts in AuthoredCourseDevStarts.cs only Editor/explicit Windows Development opt-in, not production. Seed1337 and READY checkpoints enable controlled screenshot comparisons; cross-reset frames not pixel-identical (other animation/random state). Freeze same generated state for rendering A/B. Never ship developer bypasses to users.</li>
+</ul>
+<h3>2. Choose keep-loaded or sector streaming</h3>
+<p>For this 2.4km route, keep fixed 15 sections resident to avoid spawn/destruction stalls and preserve APV lighting. Avoided additive scene complexity where savings not established. Runtime 15 unchanged IDs, one scene, no generated environment across READY views and three resets. This is not universal: memory on low-end mobile matters. Our prior design thresholds for introducing sectors: demonstrate at least512MiB or25% environment-attributable resident memory reduction, or ~1s cold startup improvement / actual load problem &gt;3s; no new &gt;8ms main-thread handoff spike, pop, uncovered probe/collider gap. These are project decision gates, not engine limits. For many longer/heavier levels, profile each; additive scenes/APV streaming may be worthwhile. Do not keep all levels in memory at once.</p>
+<h3>3. Build a level with a clear visual plan</h3>
+<ol>
+<li>Create level scene and a dedicated root for fixed scenery; place blocks and variants at explicit non-overlapping route intervals. For alternative layouts, keep only the intended active variant or use a level configuration; no duplicate roots at same Z unless geometry bounds prove intended composition. Include readable start, one focal landmark per region, consistent path and end transition. Maintain a section ledger with start/end Z, biome, surfaces, landmark, grade, expected casters, GI contributors, local lighting and perf checkpoints.</li>
+<li>Keep colliders and surface tags required by GridCourseStreamer (Ground/Water etc). Verify the grid only samples intended surface, no double collider or missing landing area. Preserve launchers, cap/leaf animations and pickups.</li>
+<li>Tune camera/lighting in actual Game View. Reference real output: current prototype camera follows ~8–10m; 70–90 vertical FOV/far200. Test maximum normal gameplay speed, apex, lateral input, front/side light, deep shadow, branch overlap and final landing. At scene seam check ground/water continuity, grade blend, light coverage and LOD transitions. Don&#x27;t use Scene View visual approval as substitute.</li>
+<li>Author global directional light and local grades, select distinctive foliage/water material variants, APV only after geometry final. Reuse recipe from chapters03–04. Only bake static contributors.</li>
+<li>Apply GRD/renderer/shadow optimizations from chapters02/05 to the actual platform, not simply test&#x27;s PC profile. Keep default visual preset then change one setting at a time; rollback saved.</li>
+<li>Add test level to dedicated Build Profile (correct scene, output path, product data, API and resolution), verify menu loads intended scene; avoid unintentional merge. Validate startup, actual movement, scene transitions, death/restart, finish, object count, memory and per-frame timings; use chapter07.</li>
+</ol>
+<h3>4. Example accepted authored route</h3>
+<div class="tablewrap"><table><thead><tr><th>Region</th><th>Z range</th><th>Treatment</th></tr></thead><tbody>
+<tr><td>Opening Swamp</td><td>0–480</td><td>cool grade, teal water; preserve lily pad</td></tr>
+<tr><td>Spring</td><td>480–1120</td><td>emerald foliage, warm side sun, single shaft near821</td></tr>
+<tr><td>Fall</td><td>1120–1600</td><td>warm copper foliage, contrast</td></tr>
+<tr><td>Spring connector</td><td>1600–1760</td><td>Spring grade; avoid mismatch</td></tr>
+<tr><td>Late Swamp</td><td>1760–2240</td><td>cool grade, readable pads</td></tr>
+<tr><td>Spring finale</td><td>2240–2400</td><td>fade fog 2240–2280 to reveal end landmark</td></tr>
+</tbody></table></div>
+<p>15 fixed sections, each160; use as composition template, not actual Level_1 or Level_2 length. Main WIP Level_1 root Zs go up to2400, some larger spacing reflects differing prefab lengths; inspect actual extents, don&#x27;t assume all160.</p>
+<figure><a href="Images/04_Final_Hammock.jpg"><img loading="lazy" src="Images/04_Final_Hammock.jpg" alt="Final hammock capture"></a><figcaption>Final hammock capture</figcaption></figure>
+<h3>5. What was tested in the prototype</h3>
+<p>45 EditMode +17 PlayMode fixed-mode assertions passed, including three reset event cycles. Three actual staged death-plane falls Z110/480/2284 triggered exactly one failure/reset each, returned score0, hammock, 48 grid slices, 15 original IDs, APV loaded. Staged crossings480/1120/1760 succeeded; one failure after late-swamp crossing. Actual launcher and ending screen triggered in staged finale, observed Z2399.993/Y66.768. Current fixed image and grade sweeps plus short moving segments; not an uninterrupted human run, not a new-main gameplay proof. New levels require their own endpoint, movement, input and death/reset QA. No production migration or copying old movement code is required to learn from this.</p></section><section id="07_profiling_and_performance"><h2>07 — Performance evidence and diagnosing main&#x27;s 40 FPS</h2>
+<p><a href="#readme">Back to handbook</a></p>
+<h3>First: compare frame time, not just FPS</h3>
+<p>40 FPS corresponds to 25.0ms per frame; 200 FPS corresponds to 5.0ms. The difference is about 20ms of whole-frame duration. The user&#x27;s 40 FPS observation has not been reproduced in the current main build. Our approximately 200 FPS observation is an uncapped, native 1920x1080, DX12 RTX3060 Development player at selected prototype checkpoints. Main sets targetFrameRate60, uses different scene content and defaults to Mobile quality on Standalone. A capped FPS number and an uncapped benchmark are not comparable. A 60 FPS cap alone does not explain 40 FPS. GPU and CPU overlap; frame time may be governed by CPU, GPU, synchronization or pacing. Do not add CPU time + GPU time as the total frame time, nor assume lower draw submissions translate directly into GPU milliseconds.</p>
+<h4>The most actionable hypotheses from the actual current main audit</h4>
+<div class="tablewrap"><table><thead><tr><th>Priority</th><th>Finding</th><th>Why it matters</th><th>How to verify</th></tr></thead><tbody>
+<tr><td>1</td><td>Level_1/2 authored blocks plus active BlockSpawner, six pre-spawn, Level_2 repeats five Z placements</td><td>Possible duplicated geometry, colliders, shadows, object lifecycle and overdraw</td><td>Play intended level, count actual active instances, inspect world bounds/Frame Debugger, compare single-owner QA variant</td></tr>
+<tr><td>2</td><td>Windows build profile contains old finite/infinite scenes rather than WIP levels; different FPS cap and active quality</td><td>May be comparing a different game scene, resolution, quality and pacing</td><td>Log build commit/scene, exact API/resolution, effective RP/renderer, FPS cap; uncapped QA only</td></tr>
+<tr><td>3</td><td>GRD disabled on main PC asset, enabled on main Mobile and test PC</td><td>Huge potential submission cost <strong>if PC asset is actually used</strong>, or if shader compatibility fails</td><td>Verify effective asset + actual batching; A/B GRD on/off and compare render-thread CPU/GPU</td></tr>
+<tr><td>4</td><td>Main PC SSAO full resolution and four cascades</td><td>Expensive if using PC; Mobile has no SSAO and already one cascade</td><td>Same-state PC full/half SSAO, two/four cascades. Don&#x27;t add them to Mobile</td></tr>
+<tr><td>5</td><td>Shadow-casting detail and repeated asset/material variants; main levels have no scene-local caster overrides</td><td>Extra shadow submissions, material state changes, possibly overdraw</td><td>Count <em>visible</em> casters and actual shadow passes; test grass/coins/flowers/stems separately</td></tr>
+<tr><td>6</td><td>Two serialized directional lights, camera state, fog/water coverage</td><td>Possible redundant passes/lighting or heavy fill at a given camera</td><td>Inspect active renderer/cameras/lights during launch and gameplay; GPU Profiler/Frame Debugger</td></tr>
+<tr><td>7</td><td>Instantiation, pooled object updates, physics, GC, runtime shader/data uploads</td><td>Potential CPU spikes; not solved by rendering-only changes</td><td>CPU Timeline + Profile Analyzer, Memory Profiler and actual timed runs</td></tr>
+</tbody></table></div>
+<p>These are hypotheses and verified source findings, not a ranked measured attribution of the current 40 FPS. Main Mobile is already lighter than selected PC in several features; lowering test PC quality is not the explanation for a 5x difference. If main is CPU-bound, reducing Bloom won&#x27;t solve it. If GPU-bound, first identify pass/overdraw/shadow cost. Do not use settings from a different scene as proof.</p>
+<h3>Actual benchmark history — distinguish three evidence sets</h3>
+<h4>A. Historical matched Windows GPU A/B, November 10</h4>
+<p>Source: ../FUNGUY_GPU_TIMING_AND_GRAPHICS_AB_20261110.md. Different older production-style scene; PC high-quality experimental baseline, same frozen camera, native1080p DX12 RTX3060, GRD on, VSync off/uncapped. Baseline GPU median 7.5745ms, CPU median 7.6215ms. Restore GPU7.552ms. One setting changed per trial; 677–931 valid samples each. The numbers are transferable as <em>candidate priorities</em>, not guaranteed savings for current main.</p>
+<div class="tablewrap"><table><thead><tr><th>Independent trial</th><th>GPU median ms</th><th>Saved GPU ms vs 7.5745</th><th>Saved %</th><th>Decision / context</th></tr></thead><tbody>
+<tr><td>Shadow distance 120→80</td><td>7.0687</td><td>.5058</td><td>6.7</td><td>Try if no visible pop; retained120 in final look</td></tr>
+<tr><td>Shadow distance 120→40</td><td>6.1379</td><td>1.4366</td><td>19.0</td><td>Not universal; main PC already50</td></tr>
+<tr><td>Four→two cascades</td><td>5.8051</td><td>1.7694</td><td>23.4</td><td>Selected in test</td></tr>
+<tr><td>4096→2048 atlas</td><td>5.8368</td><td>1.7377</td><td>22.9</td><td>Selected in test; main PC already2048</td></tr>
+<tr><td>4096→1024 atlas</td><td>5.0975</td><td>2.4770</td><td>32.7</td><td>Rejected for Spring visual detail</td></tr>
+<tr><td>Full SSAO→Off</td><td>5.0309</td><td>2.5436</td><td>33.6</td><td>Rejected as blanket visual choice; selected half res instead</td></tr>
+<tr><td>4x→2x MSAA</td><td>7.3728</td><td>.2017</td><td>2.7</td><td>Selected in test; main PC/Mobile already off</td></tr>
+<tr><td>4x→Off MSAA</td><td>7.1782</td><td>.3963</td><td>5.2</td><td>Rejected in test for edge quality</td></tr>
+<tr><td>HDR Off</td><td>7.5622</td><td>.0123</td><td>.2</td><td>Retained HDR PC</td></tr>
+<tr><td>Sun shadows Off</td><td>3.3966</td><td>4.1779</td><td>55.2</td><td>Rejected; depth/look damaged</td></tr>
+<tr><td>LOD bias 2.5→1.5</td><td>7.4250</td><td>.1495</td><td>2.0</td><td>Retained selected look</td></tr>
+</tbody></table></div>
+<p><strong>Do not add these savings.</strong> Shadow distance/cascades/atlas interact; SSAO and MSAA alter pass configuration; the original GPU pipeline/scene and resolution differ. Actual half-res SSAO and Quarter Bloom were not independently timed in final prototype. Historical old Mobile-tier opening benchmark from November10 is also a different scene/preset (frame median4.17ms, P95 4.76, P99 5.76); not current main.</p>
+<h4>B. Matched authored prototype Editor tests</h4>
+<p>Same camera/scene, restore between changes. Draw submissions not GPU time:</p>
+<ul>
+<li>GRD On vs Off: Spring540 vs1264 (57.3% fewer); Fall488 vs1106 (55.9%). SetPass reduction50.8/52.5%. Correctly identify current active tier before making this change.</li>
+<li>Grass: Spring612→564; Fall571→526. Coins29–30 fewer. Lotus flower6 fewer at Spring/Fall. Stem16/18 fewer at Spring/Fall. These overlap/interact, don&#x27;t sum.</li>
+<li>P08 original experimental rendering vs selected P07/P05 on <em>same geometry</em>: Spring514→421, Fall464→388, LateSwamp469→355. Current main not part of P08.</li>
+<li>Actual native Frame Debugger pass events at Spring: 147 opaque,27 shadow,18 depth/normals,9 transparent,16 bloom,5 SSAO,19 UI,8 other; counts only. Use profiler for timings.</li>
+<li>APV optimized bake vs broad rejected trial: 111 vs315 contributors, 65.3s vs277.5s bake, 109.014 vs233.392MiB data on disk. Not runtime GPU time.</li>
+<li>SSAO half and Quarter Bloom accepted based on minimal image changes and lower expected workload, not a claimed measured ms delta.</li>
+<li>Fixed environment stable15 IDs and zero generated environment blocks; no matched current-main timing.</li>
+</ul>
+<h4>C. Final real corrected standalone</h4>
+<p>Two runs of repaired shader player, same hardware DX12 native1080p, scale1, P07 PC, APV loaded, 15 fixed environment sections, zero generated blocks, 30 unique active materials,93 wrapper slots, zero unsupported. No unsupported shader warnings. Both runs exited normally. Camera fixed and settled; short staged motion separate.</p>
+<div class="tablewrap"><table><thead><tr><th>Environment</th><th>First CPU P95 / GPU P95 (ms)</th><th>Repeat CPU P95 / GPU P95 (ms)</th><th>First frame P99</th><th>Repeat frame P99</th></tr></thead><tbody>
+<tr><td>Hammock</td><td>5.441 / 5.361</td><td>5.203 / 5.014</td><td>6.500</td><td>5.304</td></tr>
+<tr><td>Spring</td><td>5.559 / 5.095</td><td>4.936 / 4.831</td><td>7.026</td><td>5.161</td></tr>
+<tr><td>Fall</td><td>5.200 / 5.226</td><td>4.649 / 4.733</td><td>6.579</td><td>4.862</td></tr>
+<tr><td>Late Swamp</td><td>4.577 / 5.244</td><td>4.186 / 4.527</td><td>5.526</td><td>4.355</td></tr>
+</tbody></table></div>
+<p>First19,931 / Repeat20,237 unique timestamped records. Fixed checkpoints have ample headroom on this PC, not sustained 60FPS certification. First short moving Spring4 and LateSwamp2 frame-budget misses; repeat LateSwamp1 (includes reset). Frame time max63.617ms first moving Spring. User&#x27;s 40 FPS current main not tested against this.</p>
+<div class="tablewrap"><table><thead><tr><th>Memory / startup</th><th>First</th><th>Repeat</th></tr></thead><tbody>
+<tr><td>Player READY</td><td>10.219s</td><td>3.326s</td></tr>
+<tr><td>Coordinator startup</td><td>4.236s</td><td>.638s</td></tr>
+<tr><td>OS working set peak</td><td>1001.39MiB</td><td>993.27MiB</td></tr>
+<tr><td>Private bytes peak</td><td>1617.29MiB</td><td>1624.39MiB</td></tr>
+<tr><td>Dedicated GPU process peak</td><td>559.02MiB</td><td>567.67MiB</td></tr>
+<tr><td>Shared GPU process peak</td><td>276.07MiB</td><td>275.82MiB</td></tr>
+<tr><td>Unity allocated first hammock → final</td><td>~318.8→326.1MiB</td><td>~320.9→324.4MiB</td></tr>
+</tbody></table></div>
+<p>Not cold OS boot, only sampled peaks; actual process counters not Unity allocation total. Warm cache helps startup. Final stress 9,742 unique records; high-occupancy Spring fixed GPU median Off4.095/One4.808/Two5.638/Three6.416ms, P95 6.018/6.824/7.889/8.763. Restored one medians4.795/4.946. Post-restore short motion max108.126ms, 2 frame misses. No extra shaft saved. Shutdown warnings on all three corrected players:1 TempJob,123 Persistent allocation warnings; telemetry ~9.24MB at exit. Not proved a long-running leak, not diagnosed/fixed. No guarantee of 60 FPS on target phone, nor full uninterrupted user-controlled course.</p>
+<p>Sources: ../FUNGUY_AUTHORED_COURSE_PHASE13_WINDOWS_CORRECTED_RUNS_20261130.md and ../FUNGUY_AUTHORED_COURSE_FINAL_STRESS_AND_CLOSEOUT_20261201.md.</p>
+<h3>Reproduce a proper main vs optimized performance comparison</h3>
+<h4>Step 1 — standardize</h4>
+<p>Make separate Development QA build in a local test branch/worktree from current main, no migration. Select correct WIP Level_1/2 in copied Build Profile. Enable Frame Timing Stats in Player Settings &gt; Other Settings if necessary; ensure actual DirectX12 (Windows), same RTX3060, 1920x1080, render scale1, same scene output camera. Disable VSync and set targetFrameRate=-1 <strong>only for QA</strong>, confirm actual value after GameplayManager initializes. Keep release frame cap. Record commit, scene path, camera Z/FOV, quality tier, URP asset, renderer, active post profile, screen, API, GRD enabled, APV and platform. Keep player data isolated and existing builds untouched. For mobile compare actual target device/API (Vulkan vs GLES), native resolution/scale, refresh cap, power and thermal conditions; don&#x27;t use PC results as mobile performance.</p>
+<h4>Step 2 — measure baseline before changing</h4>
+<p>Unity Profiler &gt; CPU Usage Timeline, GPU Usage if supported, Rendering, Memory. Use Development Build + Autoconnect Profiler; use Deep Profile only for specific script diagnosis (overhead changes FPS), Profile Analyzer for capture comparison. Frame Debugger for rendered objects, shadows, depth, transparencies, bloom and duplicate cameras (don&#x27;t run timing benchmarks with it paused/enabled). Memory Profiler snapshots after startup and repeated resets, plus OS process memory and dedicated/shared GPU counters. Take screenshots of actual camera, not Scene View. Record median/P95/P99 CPU/GPU/frame intervals, 16.7ms misses, actual rendered resolution and valid frame timestamps. Discard delayed/zero/invalid GPU timing and avoid duplicates. At same camera and unchanged generated state, warm up at least2 seconds after settings switch. Record settled 20–30s or sufficient unique samples, then restore original and confirm baseline returns. For runtime stall testing do not freeze time: full normal launch, actual motion across all regions, player input, jumps, death/restart and finale. Repeat two fresh processes and long thermal run for mobile. Do not diagnose moving spikes by a static screenshot.</p>
+<h4>Step 3 — identify limiting system</h4>
+<div class="tablewrap"><table><thead><tr><th>Observation</th><th>Next investigation</th></tr></thead><tbody>
+<tr><td>GPU time near25ms while CPU render/main faster</td><td>GPU pass profiler, shadow atlas/casters, transparencies/overdraw, full screen features, resolution</td></tr>
+<tr><td>CPU frame near25ms with GPU far lower</td><td>CPU Timeline main/render thread, scripting, physics, excessive submissions, Instantiate/Destroy, GC, render-thread sync</td></tr>
+<tr><td>CPU &amp; GPU both near25ms</td><td>paired toggles and thread timelines, waits and bottleneck coupling; do not add times</td></tr>
+<tr><td>Frame interval ~25ms but CPU/GPU both low</td><td>cap/VSync/refresh cadence, waits, driver/present, device thermal/power; verify sample alignment</td></tr>
+<tr><td>Intermittent spikes at block boundaries/reset</td><td>Instantiate/Destroy, uploads, pool initialization, GC, physics rebuild, asset warmup, scene load</td></tr>
+<tr><td>FPS lower in Editor only</td><td>Scene View/Inspector overhead, editor player stats; test standalone</td></tr>
+</tbody></table></div>
+<h4>Step 4 — run ordered A/B</h4>
+<ol>
+<li>Compare actual current scene root overlap (single environment owner vs current). This is the most urgent level authoring fix candidate, not a proved benchmark cause.</li>
+<li>Same quality/resolution/API, actual GRD On vs Off if PC uses disabled asset. Check batching/compatible shader variants.</li>
+<li>Keep sun, selectively disable detail caster groups and test cascades. Main Mobile already low atlas/one cascade, current PC already2048/50m; don&#x27;t raise to test values as an optimization.</li>
+<li>PC SSAO Full→Half and Bloom Half→Quarter; measure independently. On Mobile no SSAO feature, focus real GPU passes.</li>
+<li>Inspect transparent layers and density, LOD/mipmap/import settings if real GPU pass cost high. Compare visual quality. Test water/fog/AA/HDR separately, preserve effect dependencies.</li>
+<li>If CPU bound, investigate procedural runtime vs fixed geometry, grid lifecycle, expensive Update, physics and UI rebuild rather than disabling visual quality.</li>
+<li>Compare chosen combined configuration vs current main at <strong>same real camera and gameplay route</strong>, repeat restores. Save candidate only when measured improvements and visually accepted. Record exact asset paths and reason.</li>
+</ol>
+<h3>Benchmark record template for every new level</h3>
+<div class="tablewrap"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody>
+<tr><td>Main commit / QA build path / scene</td><td></td></tr>
+<tr><td>Hardware, API, 1920x1080 or device resolution, render scale</td><td></td></tr>
+<tr><td>Effective quality/RP/renderer/post profile, cap/VSync</td><td></td></tr>
+<tr><td>Actual camera X/Y/Z/FOV, player Z/speed, seed</td><td></td></tr>
+<tr><td>Active cameras/lights/GRD/visible objects and duplicate count</td><td></td></tr>
+<tr><td>Baseline CPU p50/p95/p99, GPU p50/p95/p99, frame p95/p99</td><td></td></tr>
+<tr><td>Candidate CPU/GPU/frame percentiles; valid GPU samples and misses</td><td></td></tr>
+<tr><td>Restore measurement; screenshot links; visual differences</td><td></td></tr>
+<tr><td>RAM/private/GPU dedicated/shared peaks, ready time</td><td></td></tr>
+<tr><td>Decision: accept/reject, rollback path, remaining device risks</td><td></td></tr>
+</tbody></table></div>
+<p>No current-main build/benchmark was run in this documentation task. The fastest useful next action is the current Level_1/Level_2 runtime census plus a matched uncapped main baseline, then verify the first suspect rather than perform another prototype-only optimization.</p></section><section id="08_new_level_checklist"><h2>08 — New-level production checklist and traceable changes</h2>
+<p><a href="#readme">Back to handbook</a></p>
+<h3>What to do every time you make a new level</h3>
+<p>This is the intended workflow for independently recreating the selected look and optimizing your <strong>new</strong> content. Do not merge Test-Great-Look or copy old movement code to main. Use the principles, validated values and tests; reproduce only the changes appropriate to your actual scene and target device.</p>
+<h4>A. Level setup</h4>
+<ul>
+<li>☐ Duplicate a proper new-level scene or use an explicit scene template. Set the level length, progression and endpoint first.</li>
+<li>☐ One environment owner (fixed hand-placed or streamed). Verify no duplicate instances at shared Z, no overlapping variant roots, no double colliders, and correct surface tags.</li>
+<li>☐ Preserve dynamic grid, pooled pickups, mushrooms, lily pad and launcher interaction. Align caps/geometry end with the actual level length.</li>
+<li>☐ Add intended scene to a copied QA Build Profile. Verify startup scene and menu loading, exact API/quality/resolution.</li>
+<li>☐ Document actual gameplay camera far clip/FOV/follow distance; test max ordinary movement and high jump.</li>
+<li>☐ Build initial section ledger: biome, bounds, landmarks, assets, surfaces, shadows, GI and lighting checkpoints.</li>
+</ul>
+<h4>B. Graphics and rendering</h4>
+<ul>
+<li>☐ Separate PC and Mobile RP/renderer data. Confirm effective quality at runtime, not only Project Settings defaults.</li>
+<li>☐ Forward+ and SRP Batcher; test GRD on actual hardware if not active, validate compatible shader paths.</li>
+<li>☐ Select correct shadow distance based on visibility. PC two cascades and 2048 atlas are reference; current main PC already2048, Mobile512/one cascade. Keep useful sunlight shadows. Soft quality and additional-light shadows independently profile.</li>
+<li>☐ PC: SSAO Half if enabled, preserve DepthNormals and visual contact. Mobile: don&#x27;t add by default.</li>
+<li>☐ Bloom Quarter as first visual-quality candidate; 2x MSAA only if needed on PC, FXAA separate; HDR tier-specific. Keep native resolution for comparison.</li>
+<li>☐ Check depth/opaque copies and effect dependency (water/fog/shafts). Only remove unnecessary passes after actual images and profiler evidence.</li>
+<li>☐ Save separate rollback asset and record settings.</li>
+</ul>
+<h4>C. Art and lighting</h4>
+<ul>
+<li>☐ One intentional directional sun, readable cross-route contrast; avoid duplicate realtime lights.</li>
+<li>☐ Recolor material/atlas variants for biome; keep shared source shader/material untouched, preserve alpha/wind/cutout.</li>
+<li>☐ Author local grade volumes with safe height, player-follow trigger, gradual blend. Preserve global LUT, tonemap and controlled Bloom.</li>
+<li>☐ Fog enhances depth without hiding required landing/ending; reveal landmarks locally rather than removing atmosphere.</li>
+<li>☐ One meaningful shaft reveal; Low/Medium/Off fallback if necessary. Avoid overlapping expensive raymarch volumes.</li>
+<li>☐ Static GI contributors only if genuinely static; representative rocks/logs, bark-only proxies for combined trees. No bake grass/wind leaves/dynamic objects.</li>
+<li>☐ If APV selected, create correct Baking Set and bounds, generate data, inspect actual loaded coverage/receivers and verify runtime shader support. Record bake data footprint and device memory.</li>
+<li>☐ Re-bake only when geometry/light/contributors require it; keep previous data/metadata backups.</li>
+</ul>
+<h4>D. Assets and scenery</h4>
+<ul>
+<li>☐ Grass, tiny flowers, coins, stems: selective cast shadows off after same-camera A/B. Keep canopies/trunks/caps and meaningful leaf grounding.</li>
+<li>☐ Reuse mesh/material assets and atlas; no per-object material duplication, no blanket static or forced LOD.</li>
+<li>☐ Review existing LODGroups and import overrides; test actual jump/movement/handoff and texture shimmer. Near/mid/far geometry rule from chapter05.</li>
+<li>☐ Inspect transparent fill/particle culling/animated bounds, actual profiler hotspots, pooling and collider/surface queries.</li>
+<li>☐ Additional decoration must have a visible purpose; profile marginal GPU cost before acceptance. Don&#x27;t fill a budget blindly.</li>
+<li>☐ Test build shader support; no unsupported or magenta active materials.</li>
+</ul>
+<h4>E. QA before adoption</h4>
+<ul>
+<li>☐ Actual same-state A/B/A screenshots and unique timestamped frame data. Measure CPU/GPU and full frame interval p50/p95/p99, &gt;16.7ms misses.</li>
+<li>☐ Real normal movement across every seam, high jump, camera transitions, pause/resume, end launch/finish, human-input continuous course.</li>
+<li>☐ Three real death/restarts and longer stress run; scene count, active blocks, grid count, score, APV loaded and materials/pool reuse.</li>
+<li>☐ Measured process RAM/private, GPU memory and startup; Memory Profiler snapshot comparison. Diagnose native shutdown allocations if present.</li>
+<li>☐ Real target mobile thermal/device performance, not PC extrapolation; quality tiers chosen independently.</li>
+<li>☐ Save new scene &amp; data with correct asset GUID metadata; check Git ignore/LFS and reproducible transfer. Test new build from clean clone if necessary. Explicit owner approval before production merge.</li>
+</ul>
+<h3>Change inventory and file map</h3>
+<p>The companion Change_Ledger.csv is a machine-searchable index of key decisions with evidence classification. Original detailed source records are in Docs, not rewritten here. The current saved reference scene is <code>Assets/_Game/Scenes/MushroomRunnerAuthoredCoursePrototype.unity</code>. Experiment root <code>Assets/_Game/LightingExperiments/AuthoredCourse/</code>. The final P07 PC asset references the independent P04 renderer; P05 global quarter-bloom child and local grade profiles separate. Shared quality PC changed earlier for experiment (120m,4x,4096,GRD/APV etc), final selected scene override differs. Compare final actual active profile, not shared source.</p>
+<div class="tablewrap"><table><thead><tr><th>Area</th><th>Saved reference location</th><th>What to reuse conceptually</th></tr></thead><tbody>
+<tr><td>Scene and fixed geometry</td><td>scene + manifest; AuthoredEnvironment</td><td>one owner, authored blocks, predictable bounds</td></tr>
+<tr><td>Run flow</td><td>AuthoredFixedEnvironmentProvider.cs, BlockSpawner.cs opt-in bridge, AuthoredCourseDevStarts.cs</td><td>no repeated fixed geometry, stable grid/reset; reimplement against current gameplay</td></tr>
+<tr><td>Quality and renderer</td><td>SceneOptimizations/P02...P07 assets; AuthoredCourseRuntimeQualityOverride.cs</td><td>separate tier/profile, compatible GRD, cascades/SSAO/AA</td></tr>
+<tr><td>Local grade / bloom</td><td>Profiles/V04/V05/V06; SceneOptimizations/P05_BloomQuarter_Authored.asset</td><td>blend values, one-parameter quality override</td></tr>
+<tr><td>Scene GI and baked data</td><td>APVTrial/APVTrial_SpringSingleScene_BakingSet.asset + five binaries; GITrunkMeshes</td><td>selected static contributors, bake for each new level</td></tr>
+<tr><td>Shader compatibility</td><td>APVTrial/MetaPilot/TFF_ToonOutline_MetaUsePass.shader + TFF_ToonVegetation_MetaUsePass.shader</td><td>actual forward+Meta compatibility, avoid unsupported UsePass variant in build</td></tr>
+<tr><td>Materials</td><td>Textures/Spring_Vegetation_Atlas_EmeraldGold.png; Materials/TFF_Atlas_Vegetation_SpringTrial.mat, TFF_Grass_Patch_SpringTrial.mat, TFF_Water_SpringTrial.mat</td><td>palette and wet/matte separation</td></tr>
+<tr><td>Shadows</td><td>scene 364 grass/77 Lotus overrides; SceneOptimizations coin and three stem prefab variants; GridCourseGenerationProfile_AuthoredOptimized.asset</td><td>remove small caster work without sacrificing visible geometry</td></tr>
+<tr><td>Fog &amp; shafts</td><td>Fog / SpringVolumetricShaft_Z821; Scripts/AuthoredCourseFinaleFogFade.cs, AuthoredCourseShaftQuality.cs</td><td>bounded effect with reusable quality and progress fade</td></tr>
+<tr><td>Development measurement</td><td>Scripts/AuthoredCourseWindowsProfiler.cs; H09_Windows_AuthoredProfiling.asset; work evidence</td><td>opt-in instrumentation, isolated build and matched A/B</td></tr>
+</tbody></table></div>
+<p>Rejected or deferred: blanket canopy shadow removal, reduced atlas1024 in Spring, forced tree LOD/proxies, additional green/cool realtime fill, broader GI bake, tone mapping Neutral/ACES, arbitrary bloom threshold/intensity, global fog/water alpha reduction, repeated shafts, unnecessary scenery, unreliable per-coin offscreen patch, blanket texture reduction, APV scenarios or additional sector streaming without proven benefit. Final design keeps atmosphere and silhouettes instead of maximizing numbers at expense of look.</p>
+<h3>Remaining limitations</h3>
+<p>The prototype&#x27;s 152/153 checklist closure denotes development checkpoint completion, not independent final production certification. H15 owner approval remains open. Main current 40 FPS has not been reproduced or attributed by runtime. The new level recipe must be tested. Native shutdown allocation warnings, short moving frame spikes, full human course and mobile/device thermal QA remain; Git-ignored assets must be transferred deliberately with metadata if any reference is reused. For this handbook, main and test scenes/assets/scripts were not modified; no commit or build performed.</p></section><section id="09_visual_reference_gallery"><h2>09 — Visual reference gallery</h2>
+<p><a href="#readme">Back to handbook</a></p>
+<p>These are actual project captures from the previous verified test sessions, assembled into labeled JPEG comparison sheets. They are <strong>not fabricated Inspector screenshots</strong> and are <strong>not screenshots of current main</strong>. Current main was audited read-only through actual source and serialized assets; no branch switch or current-main runtime capture performed. Compare exact settings using chapters01–04 and verify them in your own Inspector. For original lossless capture paths see Image_Source_Index.csv. The gallery copies are for visual documentation; use original images/metrics for pixel comparisons.</p>
+<h3>Final corrected 1080p player</h3>
+<figure><a href="Images/01_Final_Spring.jpg"><img loading="lazy" src="Images/01_Final_Spring.jpg" alt="Spring"></a><figcaption>Spring</figcaption></figure>
+<figure><a href="Images/02_Final_Fall.jpg"><img loading="lazy" src="Images/02_Final_Fall.jpg" alt="Fall"></a><figcaption>Fall</figcaption></figure>
+<figure><a href="Images/03_Final_Swamp.jpg"><img loading="lazy" src="Images/03_Final_Swamp.jpg" alt="Late Swamp"></a><figcaption>Late Swamp</figcaption></figure>
+<figure><a href="Images/04_Final_Hammock.jpg"><img loading="lazy" src="Images/04_Final_Hammock.jpg" alt="Hammock"></a><figcaption>Hammock</figcaption></figure>
+<h3>Rendering and asset optimization (historical matched Editor captures)</h3>
+<figure><a href="Images/05_Grass_Comparison.jpg"><img loading="lazy" src="Images/05_Grass_Comparison.jpg" alt="Grass shadows"></a><figcaption>Grass shadows</figcaption></figure>
+<figure><a href="Images/06_GRD_Comparison.jpg"><img loading="lazy" src="Images/06_GRD_Comparison.jpg" alt="GRD"></a><figcaption>GRD</figcaption></figure>
+<figure><a href="Images/07_Cascades.jpg"><img loading="lazy" src="Images/07_Cascades.jpg" alt="Cascades"></a><figcaption>Cascades</figcaption></figure>
+<figure><a href="Images/08_Atlas.jpg"><img loading="lazy" src="Images/08_Atlas.jpg" alt="Atlas"></a><figcaption>Atlas</figcaption></figure>
+<figure><a href="Images/09_SSAO.jpg"><img loading="lazy" src="Images/09_SSAO.jpg" alt="SSAO"></a><figcaption>SSAO</figcaption></figure>
+<figure><a href="Images/10_Bloom.jpg"><img loading="lazy" src="Images/10_Bloom.jpg" alt="Bloom"></a><figcaption>Bloom</figcaption></figure>
+<figure><a href="Images/11_Tonemap.jpg"><img loading="lazy" src="Images/11_Tonemap.jpg" alt="Tonemap"></a><figcaption>Tonemap</figcaption></figure>
+<figure><a href="Images/12_AA.jpg"><img loading="lazy" src="Images/12_AA.jpg" alt="AA"></a><figcaption>AA</figcaption></figure>
+<h3>Local atmosphere and route</h3>
+<figure><a href="Images/13_Finale_Fog.jpg"><img loading="lazy" src="Images/13_Finale_Fog.jpg" alt="Finale fog"></a><figcaption>Finale fog</figcaption></figure>
+<figure><a href="Images/14_Shafts.jpg"><img loading="lazy" src="Images/14_Shafts.jpg" alt="Shaft overlap actual standalone"></a><figcaption>Shaft overlap actual standalone</figcaption></figure>
+<figure><a href="Images/15_Shaft_Quality.jpg"><img loading="lazy" src="Images/15_Shaft_Quality.jpg" alt="Quality selection"></a><figcaption>Quality selection</figcaption></figure>
+<figure><a href="Images/16_Biome_Transition.jpg"><img loading="lazy" src="Images/16_Biome_Transition.jpg" alt="Biome transition staged checkpoints"></a><figcaption>Biome transition staged checkpoints</figcaption></figure>
+<p>The screenshot gallery is not a replacement for profiling. The selected stages, visual change metrics, actual cost and rejected alternatives are explained beside the corresponding chapters.</p></section></main></body></html>

@@ -1,0 +1,31 @@
+handbook_image,label,original_project_path
+01_Final_Spring.jpg,Actual recorded gameplay screenshot/contact sheet,work/authored-course-phase13-windows-20261130-repair/First-PlayerData/Spring_Medium_A.png
+02_Final_Fall.jpg,Actual recorded gameplay screenshot/contact sheet,work/authored-course-phase13-windows-20261130-repair/First-PlayerData/FallMain_fixed.png
+03_Final_Swamp.jpg,Actual recorded gameplay screenshot/contact sheet,work/authored-course-phase13-windows-20261130-repair/First-PlayerData/LateSwampMain_fixed.png
+04_Final_Hammock.jpg,Actual recorded gameplay screenshot/contact sheet,work/authored-course-phase13-windows-20261130-repair/First-PlayerData/Hammock.png
+05_Grass_Comparison.jpg,Actual recorded gameplay screenshot/contact sheet,work/authored-course-phase10-g06-20261115/G06_FourBiome_AB_Contact.jpg
+06_GRD_Comparison.jpg,Actual recorded gameplay screenshot/contact sheet,work/authored-course-phase10-g07-grd-ab-20261115/G07_Spring_Triplet_Contact.jpg
+07_Cascades.jpg,4 cascades,work/authored-course-phase11-p02-20261117/P02_PERSISTED_Spring_SOURCE4.png
+07_Cascades.jpg,2 cascades,work/authored-course-phase11-p02-20261117/P02_PERSISTED_Spring_SCENE2_BASELINE.png
+08_Atlas.jpg,4096 atlas,work/authored-course-phase11-p03-20261118/P03_Spring_2048_BEFORE.png
+08_Atlas.jpg,2048 atlas,work/authored-course-phase11-p03-20261118/P03_Spring_2048_TRIAL.png
+08_Atlas.jpg,1024 atlas rejected,work/authored-course-phase11-p03-20261118/P03_Spring_1024_TRIAL.png
+09_SSAO.jpg,Full resolution,work/authored-course-phase11-p04-20261129/P04_Spring_Downsample_BEFORE.png
+09_SSAO.jpg,Half resolution,work/authored-course-phase11-p04-20261129/P04_Spring_Downsample_TRIAL.png
+10_Bloom.jpg,Half bloom,work/authored-course-phase11-p05-20261129/P05_Spring_BloomQuarter_BEFORE.png
+10_Bloom.jpg,Quarter bloom,work/authored-course-phase11-p05-20261129/P05_Spring_BloomQuarter_TRIAL.png
+11_Tonemap.jpg,None,work/authored-course-phase11-p05-20261129/P05_Spring_ACES_BEFORE.png
+11_Tonemap.jpg,ACES rejected,work/authored-course-phase11-p05-20261129/P05_Spring_ACES_TRIAL.png
+12_AA.jpg,4x MSAA,work/authored-course-phase11-p06-p09-20261129/Batch_Fall_MSAA2_BEFORE.png
+12_AA.jpg,2x MSAA,work/authored-course-phase11-p06-p09-20261129/Batch_Fall_MSAA2_TRIAL.png
+13_Finale_Fog.jpg,Original,work/authored-course-phase12-20261129/X06_BASELINE.png
+13_Finale_Fog.jpg,65% of original alpha,work/authored-course-phase12-20261129/X06_65.png
+14_Shafts.jpg,Off,work/authored-course-final-lighting-20261130/FinalStress-PlayerData/Stress_Off.png
+14_Shafts.jpg,One Medium (selected),work/authored-course-final-lighting-20261130/FinalStress-PlayerData/Stress_One_A.png
+14_Shafts.jpg,Two coincident,work/authored-course-final-lighting-20261130/FinalStress-PlayerData/Stress_Two.png
+14_Shafts.jpg,Three coincident,work/authored-course-final-lighting-20261130/FinalStress-PlayerData/Stress_Three.png
+15_Shaft_Quality.jpg,Medium 16,work/authored-course-shaft-apv-batch-20261129/S11_Medium.png
+15_Shaft_Quality.jpg,Low 8,work/authored-course-shaft-apv-batch-20261129/S11_Low.png
+15_Shaft_Quality.jpg,Off,work/authored-course-shaft-apv-batch-20261129/S11_Off.png
+16_Biome_Transition.jpg,Before Spring Z465,work/authored-course-phase12-20261129/X12_BeforeSpring.png
+16_Biome_Transition.jpg,After Spring Z495,work/authored-course-phase12-20261129/X12_AfterSpring.png
